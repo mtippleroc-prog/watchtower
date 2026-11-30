@@ -1,6 +1,18 @@
 # WatchTower changelog
 
 
+## 2026-11-29: Refresh (Thanksgiving weekend, since Nov. 26)
+
+- Thin news week. Money in Motion: Empire AI's UB computing center updated with its $74.5M estimated construction budget
+  (Gilbane building; contractor session Dec. 2). No new M&A, $1M+ gifts or $5M+ property sales found.
+- Briefing: 2 new items. Donations: Rich Family Foundation's $250,000 Niagara Neighbor Fund (five years, Niagara Street
+  nonprofits). Government: Senate Majority Leader Andrea Stewart-Cousins died Nov. 27; succession to be announced.
+- Officials: no races resolved. SD-43 recounts resume in Rensselaer and Washington counties Nov. 30; AD-126 and the Chili
+  recount still without a confirmed final result.
+- SEC filings: feed updated Nov. 27; nothing new since the Nov. 23 Monro 8-K. No new in-region WARN notices found.
+- Not reached: Times Union and Ithaca Voice (blocked), Auburn Citizen (paywall), WAMC's Nov. 29 death-investigation item (in nextUp).
+
+
 ## 2026-11-28: Briefing re-weighted toward business, donations and leadership
 
 - General Briefings now opens with "Business, donations & leadership" (filters: Business, Donations, Leadership, Faith, Culture).
