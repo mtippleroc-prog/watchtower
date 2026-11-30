@@ -1,6 +1,18 @@
 # WatchTower changelog
 
 
+## 2026-11-30: Refresh (since Nov. 29)
+
+- One-day window; quiet news. Money in Motion: no new M&A, $1M+ gifts, capital projects or $5M+ property sales found.
+- Briefing: 2 new items. Leadership: Jose Serrano is the Senate's acting top Democrat after Stewart-Cousins' death (formal vote
+  expected after the funeral); WXXI VP of development Kathy Reed to retire (Nov. 23, missed earlier).
+- Early signals: 1 WARN (missed earlier): Health Research Inc., 760 positions at its Buffalo Elm & Carlton site from Dec. 24, tied to
+  the bill moving its Buffalo Division to Roswell Park Cancer Research Corp. (signing not confirmed; DOL listing not opened).
+- Officials: no races resolved. No reports yet on the SD-43 Rensselaer/Washington recounts (began Nov. 30), AD-126 certification,
+  the Chili recount or the Albany council's Nov. 30 budget vote.
+- SEC filings: no new material in-region filings found since the Nov. 23 Monro 8-K.
+
+
 ## 2026-11-29: Refresh (Thanksgiving weekend, since Nov. 26)
 
 - Thin news week. Money in Motion: Empire AI's UB computing center updated with its $74.5M estimated construction budget
