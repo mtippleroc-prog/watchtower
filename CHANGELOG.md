@@ -11,7 +11,7 @@
 - Officials: SD-43 resolved (Devin Lander, D, unseats Sen. Jake Ashby by 340 after the recount). AD-126 updated (Phillips 29,786 to
   Lemondes 29,346; concession not confirmed). Chili recount still pending.
 - SEC filings: Corning 8-K, Daniel Eggers (Constellation Energy) joins the board Dec. 1.
-- Cleanup: removed a duplicate Health Research Inc. WARN signal.
+- Cleanup: removed a duplicate Health Research Inc. WARN signal; Dapson (Onondaga LD-14) margin updated to the certified 90 votes.
 - Not reached: RBJ (blocked; George Fisher death, Restore NY round), Times Union (blocked), Buffalo News (redirect). Erie County budget
   vote (Dec. 3) not yet reported.
 
