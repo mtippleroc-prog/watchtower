@@ -1,6 +1,21 @@
 # WatchTower changelog
 
 
+## 2026-12-03: Refresh (since Nov. 30)
+
+- Money in Motion: no new M&A, $1M+ gifts, capital projects or $5M+ property sales confirmed.
+- Briefing: 8 new items. Business (3): L3Harris Army order worth up to $462M for Dutch Falcon IV radios (Rochester dateline);
+  Phoenix Tailings' rare earth supply deal with St George Mining for its $1.2B Eastman Business Park project; downtown Ithaca named
+  an Opportunity Zone. Leadership: Senate Democrats' race to succeed Stewart-Cousins (Mayer, Bailey, Myrie). Government (4): SD-43
+  settled, Albany 13.5% budget passed 9-6, Buffalo school closure plan passed 5-4 (BFSA weighing hard control), Onondaga certification.
+- Officials: SD-43 resolved (Devin Lander, D, unseats Sen. Jake Ashby by 340 after the recount). AD-126 updated (Phillips 29,786 to
+  Lemondes 29,346; concession not confirmed). Chili recount still pending.
+- SEC filings: Corning 8-K, Daniel Eggers (Constellation Energy) joins the board Dec. 1.
+- Cleanup: removed a duplicate Health Research Inc. WARN signal.
+- Not reached: RBJ (blocked; George Fisher death, Restore NY round), Times Union (blocked), Buffalo News (redirect). Erie County budget
+  vote (Dec. 3) not yet reported.
+
+
 ## 2026-11-30: Refresh (since Nov. 29)
 
 - One-day window; quiet news. Money in Motion: no new M&A, $1M+ gifts, capital projects or $5M+ property sales found.
