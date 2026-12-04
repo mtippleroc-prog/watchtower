@@ -53,5 +53,6 @@ SeaRover's regions.
 | Logo | `assets/logo.svg`, `assets/logo.png` |
 | Refresh procedure | `REFRESH_INSTRUCTIONS.md`, run by the scheduled task "WatchTower refresh" (Mon + Thu, about 3:42 am ET, cloud only) |
 | Laptop backups | `C:\New Files\Upstate`: repo files, `WatchTower_offline.html`, and `_backups\` (8 rotating zip slots, `BACKUPS.md`), made by `tools/make_local_backup.py` via the task "WatchTower laptop backup" (Mon + Thu evenings) |
+| Public shared copy | `mtippleroc-prog/watchtower-public` (GitHub Pages, passcode-protected, AES-GCM, data encrypted in `app.enc`), built by `tools/build_public.py` + `tools/public_unlock.html` after each refresh. Passcode lives only in the scheduled task "WatchTower refresh"; never commit it. |
 | History of changes | `CHANGELOG.md` |
 | Open research queue | `DATA.nextUp` in `app/data.js` |

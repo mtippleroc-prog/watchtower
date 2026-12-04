@@ -1,6 +1,12 @@
 # WatchTower changelog
 
 
+## 2026-12-04: Public shared copy
+
+- New passcode-protected copy for GitHub Pages in `mtippleroc-prog/watchtower-public`, built the same way as SeaRover's
+  (`tools/build_public.py`, `tools/public_unlock.html`). The WatchTower refresh task rebuilds and pushes it after each refresh.
+
+
 ## 2026-12-03: Refresh (since Nov. 30)
 
 - Money in Motion: no new M&A, $1M+ gifts, capital projects or $5M+ property sales confirmed.

@@ -110,4 +110,8 @@ leadership or ownership changes (sales, mergers). Sourced facts only.
 2. Add a dated entry to `CHANGELOG.md` (counts of new deals, business/donation/leadership/government news, races resolved, anything notable).
 3. `git add -A && git commit -m "Refresh YYYY-MM-DD" && git push origin main`.
 4. Publish `dist/watchtower.html` to the live app URL with the Artifact tool (`url` set; no `icon`).
-5. Report in two or three sentences: what's new, the biggest deals, gifts and leadership changes, and anything that couldn't be confirmed.
+5. Refresh the public copy: attach `mtippleroc-prog/watchtower-public` (add_repo, access push) and clone it, then
+   `WT_PASSCODE=<from the task prompt> python3 tools/build_public.py dist/watchtower.html <clone>`; check index.html and
+   README.md don't contain the passcode, commit "Refresh, research as of <asOf>" and push. If the repo can't be attached
+   or pushed, say so in the report; the main app is already published.
+6. Report in two or three sentences: what's new, the biggest deals, gifts and leadership changes, and anything that couldn't be confirmed.
