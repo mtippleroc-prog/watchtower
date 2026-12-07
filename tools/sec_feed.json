@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-04",
- "since": "2026-08-06",
+ "updated": "2026-12-07",
+ "since": "2026-08-09",
  "companies": {
   "MTB": {
    "status": "watch",
@@ -1052,66 +1052,6 @@
    ],
    "desc": "FORM 8-K",
    "url": "https://www.sec.gov/Archives/edgar/data/1093691/000110465926093339/tm2622713d1_8k.htm"
-  },
-  {
-   "d": "2026-08-07",
-   "tk": "NBTB",
-   "form": "10-Q",
-   "items": [],
-   "desc": "10-Q",
-   "url": "https://www.sec.gov/Archives/edgar/data/790359/000114036126031820/ef20075500_10q.htm"
-  },
-  {
-   "d": "2026-08-07",
-   "tk": "CBU",
-   "form": "10-Q",
-   "items": [],
-   "desc": "10-Q",
-   "url": "https://www.sec.gov/Archives/edgar/data/723188/000110465926092717/cbu-20260630x10q.htm"
-  },
-  {
-   "d": "2026-08-06",
-   "tk": "SENEA",
-   "form": "10-Q",
-   "items": [],
-   "desc": "FORM 10-Q",
-   "url": "https://www.sec.gov/Archives/edgar/data/88948/000143774926026264/senea20260627_10q.htm"
-  },
-  {
-   "d": "2026-08-06",
-   "tk": "GHM",
-   "form": "10-Q",
-   "items": [],
-   "desc": "10-Q",
-   "url": "https://www.sec.gov/Archives/edgar/data/716314/000119312526336752/ghm-20260630.htm"
-  },
-  {
-   "d": "2026-08-06",
-   "tk": "GHM",
-   "form": "8-K",
-   "items": [
-    "2.02 Results",
-    "7.01 Reg FD",
-    "9.01 Exhibits"
-   ],
-   "desc": "8-K",
-   "url": "https://www.sec.gov/Archives/edgar/data/716314/000119312526336614/d28324d8k.htm"
-  },
-  {
-   "d": "2026-08-06",
-   "tk": "CHMG",
-   "form": "10-Q",
-   "items": [],
-   "desc": "10-Q",
-   "url": "https://www.sec.gov/Archives/edgar/data/763563/000162828026054168/chmg-20260630.htm"
-  },
-  {
-   "d": "2026-08-06",
-   "tk": "AROW",
-   "form": "10-Q",
-   "items": [],
-   "desc": "10-Q",
-   "url": "https://www.sec.gov/Archives/edgar/data/717538/000071753826000117/arow-20260630.htm"
   }
  ]
 }
