@@ -1,6 +1,25 @@
 # WatchTower changelog
 
 
+## 2026-12-07: Refresh (since Dec. 3)
+
+- Money in Motion: no new M&A, $1M+ gifts, capital projects or $5M+ property sales confirmed in any region.
+- Briefing: 23 new items. Business (10): Solidigm drops its $45B Marcy chip plant plan; Upstate weighs four other sites for
+  its $450M emergency annex; Micron Clay site at 600 workers; NY Creates opens its High NA EUV center at Albany NanoTech;
+  AeroSafe Global $80M credit facility; Cornell-led $15M NSF award; Ellis and St. Peter's near a cardiologist settlement;
+  St. Peter's Schenectady offices. Donations: ROC the Day raised $1M (confirmed). Leadership: Shelley Mayer elected Senate
+  majority leader; HWS provost Sarah Kirk to lead Puget Sound; Jessa Salibrici to lead Jowonio; former Kodak CEO George Fisher
+  died (confirmed). Government: Erie County budget passed 11-0; NY sues ICE over the Batavia expansion; Hochul's data-center
+  proposals; Saratoga Springs ($68.5M, 18%, replaces the earlier "plans" item) and Troy budgets; Metroplex Parker Inn eminent
+  domain; Lemondes concedes AD-126; HUD Cornell inquiry; Finger Lakes farmland grants. Faith: Buffalo Diocese parish shares filed.
+- Officials: AD-126 resolved (Ian Phillips, D). Added Shelley Mayer (Senate majority leader). Kevin Hardwick's 2027 county
+  executive bid noted. Chili supervisor recount still pending.
+- Sports: 9 news items (Bills lose 26-24 at New England, now 10-2; Sabres 13-12-5; UB to the Frisco Football Classic;
+  Maine-Endwell Class B state title; Hobart over Oswego); 7 card records updated.
+- SEC: no new material filings since Dec. 2 in the feed (feed updated Dec. 4).
+- Not reached: rbj.net, Times Union, Ithaca Voice, several TV index pages. Tops gunman trial opening (set Dec. 7) not confirmed.
+
+
 ## 2026-12-06: Sports tab
 
 - New Sports tab (after Culture) with an All / Pro / College / High school filter. Each region shows team and program cards
