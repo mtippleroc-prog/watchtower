@@ -39,8 +39,11 @@ h1 .tag{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;
 .rchip{flex:0 0 auto;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer;text-align:left;font:600 13px var(--body);display:flex;flex-direction:column;gap:1px}
 .rchip small{font:11px var(--mono);color:var(--muted);font-weight:400}
 .rchip[aria-pressed="true"]{border-color:var(--rc,var(--accent));box-shadow:inset 0 -3px 0 var(--rc,var(--accent));background:var(--surface)}
-.tabs{display:flex;gap:3px;overflow-x:auto;scrollbar-width:none;margin-bottom:-1px;padding-top:4px;align-items:flex-end}
-.tabs::-webkit-scrollbar{display:none}
+.tabs{display:flex;flex-direction:column;gap:3px;margin-bottom:-1px;padding-top:4px}
+.tabrow{display:flex;gap:3px;overflow-x:auto;scrollbar-width:none;align-items:flex-end}
+.tabrow::-webkit-scrollbar{display:none}
+.tabrow:first-child .tab{border-bottom:1px solid var(--line);border-radius:9px}
+.tabrow:first-child .tab[aria-current="page"]{padding-bottom:7px}
 .tab{flex:0 0 auto;padding:8px 9px 7px;font:600 14px var(--display);font-stretch:90%;color:var(--muted);text-decoration:none;background:var(--tabbg);border:1px solid var(--line);border-bottom:none;border-radius:9px 9px 0 0;transition:background .15s,color .15s}
 .tab:hover{color:var(--ink);background:var(--tabhover)}
 .tab[aria-current="page"]{color:var(--ink);background:var(--bg);padding-bottom:9px;box-shadow:inset 0 3px 0 var(--accent);position:relative;z-index:1}
@@ -153,7 +156,10 @@ const SECFEED = /*SECFEED*/null;
 <script>
 (function(){
 const R = DATA.regions, RK = Object.keys(R);
-const TABS = [["money","Money in Motion"],["briefing","General Briefings"],["business","Business"],["sec","SEC Filings"],["providers","Service Providers"],["faith","Faith"],["culture","Culture"],["sports","Sports"],["history","History"],["politics","Politics"],["officials","Officials"],["about","Sources"]];
+// Two tab rows; Sports leads the second row.
+const TAB_ROWS = [[["money","Money in Motion"],["briefing","General Briefings"],["business","Business"],["sec","SEC Filings"],["providers","Service Providers"],["faith","Faith"]],
+                  [["sports","Sports"],["culture","Culture"],["history","History"],["politics","Politics"],["officials","Officials"],["about","Sources"]]];
+const TABS = TAB_ROWS.flat();
 const LEVELS = ["Federal","Statewide","State Senate","Assembly","County","City","Town","Judiciary"];
 let region = "all";
 try { region = localStorage.getItem("uni-region") || "all"; } catch(e) {}
@@ -180,7 +186,7 @@ function renderRegions(){
 function view(){ const h = location.hash.slice(1); return TABS.some(t=>t[0]===h) ? h : "briefing"; }
 function renderTabs(){
   const v = view();
-  document.getElementById("tabs").innerHTML = TABS.map(([k,n]) => `<a class="tab" href="#${k}" ${v===k?'aria-current="page"':''}>${n}</a>`).join("");
+  document.getElementById("tabs").innerHTML = TAB_ROWS.map(row => `<div class="tabrow">` + row.map(([k,n]) => `<a class="tab" href="#${k}" ${v===k?'aria-current="page"':''}>${n}</a>`).join("") + `</div>`).join("");
 }
 
 function newsList(items){

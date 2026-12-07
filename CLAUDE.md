@@ -41,7 +41,8 @@ SeaRover's regions.
 - **Regions (by ZIP3, same as SeaRover):** `buf` Buffalo/Niagara & West 140–143,147 · `roc` Rochester & Area 144–146,148
   (incl. Ithaca, Elmira, Corning) · `cny` Central NY 130–139,149 (incl. Seneca Falls, Auburn, Utica, Binghamton, Watertown) ·
   `alb` Albany & North 120–123,128,129. Everything else (Hudson Valley, NYC, ZIP3 127) is out.
-- Tabs, left to right: Money in Motion, General Briefings (default view), Business, SEC Filings, Service Providers, Faith, Culture, Sports, History, Politics, Officials, Sources.
+- Tabs, two rows (`TAB_ROWS` in the template). Top: Money in Motion, General Briefings (default view), Business, SEC Filings,
+  Service Providers, Faith. Bottom: Sports (leftmost, per Matt), Culture, History, Politics, Officials, Sources.
 - General Briefings emphasizes business, donations and leadership turnover; politics is a short strip there (full coverage on the Politics tab).
 
 ## Where things live
