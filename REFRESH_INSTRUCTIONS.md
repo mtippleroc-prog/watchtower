@@ -96,6 +96,20 @@ Partnership, WKBW/WIVB/WGRZ, Investigative Post, CNY Central, Syracuse.com, CNY 
 Times Union, Albany Business Review, WAMC, Spectrum News, Ithaca Voice, FingerLakes1, governor.ny.gov, ESD, SEC EDGAR,
 university and hospital newsrooms, diocesan sites.
 
+**Sports (`DATA.sports`) — shown in the Sports tab.** Per region (`DATA.sports[r]`): `pro`, `college`, `hs` cards
+(`{n, lead, t, players: [[name, note]], web?, src}`) and `press` (`{n, lead, t, web}`); news in `DATA.sports.news`
+(`{d, lvl: "pro"|"college"|"hs", r, h, s, src}`). Each refresh: update records and standings in each card's `t`, swap
+`players` when the top performers change, and add 3–6 news items per region since `asOf`.
+- Scope (Matt, Dec. 6, 2026). Pro: major leagues only (Bills, Sabres). College: Division I programs (UB, Canisius, Niagara,
+  St. Bonaventure, Cornell, RIT hockey, Hobart lacrosse, Syracuse, Colgate, Binghamton, Le Moyne, Clarkson, St. Lawrence,
+  UAlbany, Siena, RPI, Union) plus only these D-III schools: St. John Fisher, University of Rochester, Hamilton, SUNY
+  Oswego, Skidmore, and RPI/Union's D-III sports. No junior colleges. Ask Matt before adding another school.
+- High school: Sections II, III, IV, V, VI, VII and X; sectional and state champions, state-ranked teams, and players
+  named in published coverage only (all-state, all-area, title-game standouts, college commits). Name, school, sport and
+  achievement only: nothing personal about students.
+- Press: sports outlets and beat reporters by region; update when a beat changes hands.
+- Keep sports news to roughly the last 60 days.
+
 **History (`DATA.history[r].legacy`)**: `[name, description, src]` for the families and fortunes behind each region; update when
 leadership or ownership changes (sales, mergers). Sourced facts only.
 

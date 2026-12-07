@@ -1,6 +1,18 @@
 # WatchTower changelog
 
 
+## 2026-12-06: Sports tab
+
+- New Sports tab (after Culture) with an All / Pro / College / High school filter. Each region shows team and program cards
+  with top players, recent sports news, and the local sports press.
+- Scope set by Matt: pro = major leagues only (Bills, Sabres); college = Division I plus St. John Fisher, University of
+  Rochester, Hamilton, SUNY Oswego, Skidmore and RPI/Union D-III sports; high school = sectional and state champions and
+  players named in published coverage.
+- First pass: 2 pro, 32 college and 17 high school cards, 47 news items (Nov. 2 to Dec. 6), 31 press outlets.
+  Highlights: Hilton and CBA Albany won state football titles; UB lost the MAC title game 17-16; Bills 10-1.
+- `DATA.sports` added; refresh step added to `REFRESH_INSTRUCTIONS.md`. Gaps listed in `nextUp`.
+
+
 ## 2026-12-04: Public shared copy
 
 - New passcode-protected copy for GitHub Pages in `mtippleroc-prog/watchtower-public`, built the same way as SeaRover's
