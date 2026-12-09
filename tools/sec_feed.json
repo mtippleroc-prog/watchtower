@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-08",
- "since": "2026-08-10",
+ "updated": "2026-12-09",
+ "since": "2026-08-11",
  "companies": {
   "MTB": {
    "status": "watch",
@@ -214,6 +214,16 @@
   }
  },
  "filings": [
+  {
+   "d": "2026-12-09",
+   "tk": "NFG",
+   "form": "8-K",
+   "items": [
+    "5.02 Officer/director change"
+   ],
+   "desc": "8-K",
+   "url": "https://www.sec.gov/Archives/edgar/data/70145/000119312526492099/d167848d8k.htm"
+  },
   {
    "d": "2026-12-02",
    "tk": "GLW",
@@ -1025,33 +1035,6 @@
    ],
    "desc": "8-K",
    "url": "https://www.sec.gov/Archives/edgar/data/70145/000119312526345004/d175989d8k.htm"
-  },
-  {
-   "d": "2026-08-10",
-   "tk": "TRST",
-   "form": "10-Q",
-   "items": [],
-   "desc": "10-Q",
-   "url": "https://www.sec.gov/Archives/edgar/data/357301/000114036126031982/ef20075475_10q.htm"
-  },
-  {
-   "d": "2026-08-10",
-   "tk": "PLUG",
-   "form": "10-Q",
-   "items": [],
-   "desc": "10-Q",
-   "url": "https://www.sec.gov/Archives/edgar/data/1093691/000110465926093454/plug-20260630x10q.htm"
-  },
-  {
-   "d": "2026-08-10",
-   "tk": "PLUG",
-   "form": "8-K",
-   "items": [
-    "2.02 Results",
-    "9.01 Exhibits"
-   ],
-   "desc": "FORM 8-K",
-   "url": "https://www.sec.gov/Archives/edgar/data/1093691/000110465926093339/tm2622713d1_8k.htm"
   }
  ]
 }
