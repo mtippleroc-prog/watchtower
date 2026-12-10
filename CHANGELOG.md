@@ -1,6 +1,24 @@
 # WatchTower changelog
 
 
+## 2026-12-10: Refresh (since Dec. 7)
+
+- Money in Motion: 3 new deals, 1 updated. New: Greenpac Mill $21M Niagara Falls expansion and North Eastern Alliance's $42M Alden
+  cannabis plant ($6.7M NYPA Power Proceeds), both from the NYPA board's Dec. 8 awards (owners not named in the release); Jankow
+  Cos.' $10.1M purchase of Albany's Omni Plaza from Omni Development (June 10, from the follow-up list). Updated: Parkside Commons,
+  Syracuse, now the $269M construction start (Dec. 8; $116M Goldman Sachs loan); GlobalFoundries Malta groundbreaking confirmed (November).
+- Briefing: 9 new items. Business (2): NYPA's $9.7M WNY Power Proceeds awards (Explore & More, Hoover's Dairy and others); former
+  Five Star Bank manager pleads guilty in the Mott check-kiting case. Government (6): Tops gunman federal trial opened Dec. 7; Monroe
+  County $1.6B budget passed 28-1; Albany County budget passed unanimously (13th straight rate cut); Rochester's gunmaker suit survives
+  dismissal; Buffalo Niagara Waterkeeper's $1.3M EPA grants. Faith: Buffalo Diocese confirmation deferred to the Jan. 6 hearing.
+  Culture: Cornell names its Greek life review leaders. No new donations or leadership changes confirmed.
+- Officials: no changes. Chili supervisor recount still pending.
+- Sports: 1 news item (Syracuse 81, Colgate 57). Sabres results since Dec. 6 not confirmed.
+- SEC: feed updated Dec. 9; the one new filing (National Fuel 8-K, Dec. 9) is routine executive compensation and was skipped.
+- Not reached: RBJ (Kodak microfilm, Crescent Beach bid), Times Union (Albany Capital Center expansion), Buffalo News (Catholic
+  Charities CEO retirement). No in-region WARN notices found for Dec. 1–10.
+
+
 ## 2026-12-07: Refresh (since Dec. 3)
 
 - Money in Motion: no new M&A, $1M+ gifts, capital projects or $5M+ property sales confirmed in any region.
