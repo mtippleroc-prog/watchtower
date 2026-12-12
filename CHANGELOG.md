@@ -1,6 +1,20 @@
 # WatchTower changelog
 
 
+## 2026-12-12: Refresh (since Dec. 10)
+
+- Money in Motion: no new $1M+ gifts, $5M+ property sales, M&A or capital projects confirmed in the two-day window.
+- Briefing: 8 new items. Business (4): L3Harris $96M Marine Corps satellite terminal contract (Rochester); Realtor.com's 9.6% 2027
+  Rochester home price forecast; Centerbridge/Reframe buy two self-storage sites for $4.4M from Frederico Realty affiliates (Dec. 4,
+  missed earlier; under the $5M deal threshold); Advance Albany County Alliance courts Japanese chip firms in Tokyo. Government (3):
+  Hochul's 2027 agenda preview; Cayuga County budget (9-1, levy +3.18%); Rushdie attacker's 30-year federal sentence. Faith: Buffalo
+  faith leaders urge Uniland not to renew ICE's 250 Delaware lease. Updated: Upstate ER annex item (CannonDesign $35M design contract).
+  No new donations or leadership changes confirmed.
+- Officials: no changes. Chili supervisor recount still pending.
+- Sports: 2 news items (Oilers 3, Sabres 1, now 13-13-5; Syracuse QB Steve Angeli to the portal); Sabres card updated.
+- SEC: feed updated Dec. 11; no new filings after Dec. 9.
+- Not confirmed: Rochester Colo letter of intent with Carrier Connect (article date not shown; held in follow-ups).
+
 ## 2026-12-10: Refresh (since Dec. 7)
 
 - Money in Motion: 3 new deals, 1 updated. New: Greenpac Mill $21M Niagara Falls expansion and North Eastern Alliance's $42M Alden
