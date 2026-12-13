@@ -406,7 +406,7 @@ function vHistory(){
 
 function vAbout(){
   return `<section><span class="eyebrow">Method</span><h2>Sources and scope</h2>
-  <p class="lede">Regions follow SeaRover's ZIP3 map, so Ithaca, Elmira and Corning sit with Rochester, and Seneca Falls, Auburn, Utica and Binghamton sit with Central NY. Content is public information only: news outlets, government pages, court and election records. Dated items link to their source; history sections are summaries of well-documented events. Election results from Nov 3, 2026 are unofficial until certified.</p>
+  <p class="lede">Regions follow SeaRover's ZIP3 map, so Ithaca, Elmira, Corning and Hornell sit with Central NY along with Seneca Falls, Auburn, Utica and Binghamton. Content is public information only: news outlets, government pages, court and election records. Dated items link to their source; history sections are summaries of well-documented events. Election results from Nov 3, 2026 are unofficial until certified.</p>
   <h3 style="margin-bottom:8px">Regions</h3><ul class="plain">${RK.map(k=>`<li><b>${esc(R[k].name)}</b> (ZIP ${esc(R[k].zip3)}): ${esc(R[k].places)}</li>`).join("")}</ul></section>
   ${DATA.stateData?`<section><h3 style="margin-bottom:8px">Public data sites (statewide)</h3><ul class="plain">${DATA.stateData.map(d=>`<li><a href="${esc(d[1])}" target="_blank" rel="noopener">${esc(d[0])} ↗</a></li>`).join("")}</ul><p class="fine">Region-specific labor, census and IDA links are on the Business tab.</p></section>`:""}
   <section><h3 style="margin-bottom:8px">Next research pass</h3><ul class="plain">${DATA.nextUp.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>`;
