@@ -1,6 +1,20 @@
 # WatchTower changelog
 
 
+## 2026-12-14: Refresh (since Dec. 12)
+
+- Money in Motion: 1 new deal. Pioneer Bancorp (Albany) to buy Champlain Bank Corp./Champlain National Bank (Willsboro) for $63M
+  cash (announced Dec. 10; sellers are Champlain's shareholders, not individually named).
+- Briefing: 2 new items. Business: Finger Lakes Donor Recovery Network (Rochester; 20 Upstate counties) among 10 organ
+  procurement organizations CMS is moving to decertify. Leadership: Jevan Dollard named interim director of the Downtown Albany BID.
+  No new donations or government items confirmed.
+- Officials: no changes. Chili supervisor recount still pending.
+- Sports: 1 news item (Sabres 3, Ducks 2 in OT; now 14-13-5); Sabres card updated. Bills at Green Bay (Dec. 13) not added:
+  ESPN's page was a mid-game snapshot.
+- SEC: feed updated Dec. 11 (weekend since); no new filings after Dec. 9.
+- Not confirmed: Empire Merchants North closure (Lyons, Cheektowaga, North Syracuse; primary news pages not opened); Town of
+  Niagara travel plaza $28.3M resale (Oct. 20; parties not confirmed). Several news sites' pages could not be opened this pass.
+
 ## 2026-12-12: Refresh (since Dec. 10)
 
 - Money in Motion: no new $1M+ gifts, $5M+ property sales, M&A or capital projects confirmed in the two-day window.
