@@ -1,5 +1,20 @@
 # WatchTower changelog
 
+## 2026-12-13: ZIP3 148 (Ithaca area) moves from Rochester & Area to Central NY
+
+- At Matt's ask, ZIPs starting 148 (Ithaca, Corning, Horseheads, Hornell, Bath, Watkins Glen, Wellsville, Hammondsport) now
+  count as `cny`, matching SeaRover. `roc` is 144–146; `cny` is 130–139, 148, 149. Elmira (149) was already `cny` by ZIP and now
+  matches the region notes.
+- Re-tagged 22 dated items: 7 Briefing items (Cornell x3, Ithaca Opportunity Zone, Lansing data-center vote, Section 8 ruling
+  now `cny` only; Grow-NY now `roc` + `cny`), 2 deals (Pleasant Valley Winery, Duffield/Cornell pledge), 5 officials (Riley,
+  Webb, Cantelmo to `cny`; Langworthy `buf` + `cny`; O'Mara `cny` + `roc` since SD-58 includes Yates County), Corning Inc. in
+  pubcos and its 2 filings, 5 Cornell sports items (Cornell-RIT keeps both).
+- Moved region sections: Namgyal Monastery (Faith), Corning Museum of Glass (Culture), Cornell's three teams and the Cornell
+  Daily Sun (Sports), "Specialty glass (Corning)" and the Cornell/Corning sentence (Business), the Corning/Cornell era line and
+  the Twain-in-Elmira and Curtiss-in-Hammondsport stories (History).
+- `tools/sec_watch.py` region rule and Corning's entry in `tools/sec_feed.json` (the daily SEC job keeps it there).
+- Region header text (ZIP3 ranges and places) and the About page sentence updated.
+
 
 ## 2026-12-14: Refresh (since Dec. 12)
 

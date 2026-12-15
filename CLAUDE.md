@@ -38,8 +38,9 @@ SeaRover's regions.
    Public professional background and organization websites only.
 
 ## Scope
-- **Regions (by ZIP3, same as SeaRover):** `buf` Buffalo/Niagara & West 140–143,147 · `roc` Rochester & Area 144–146,148
-  (incl. Ithaca, Elmira, Corning) · `cny` Central NY 130–139,149 (incl. Seneca Falls, Auburn, Utica, Binghamton, Watertown) ·
+- **Regions (by ZIP3, same as SeaRover):** `buf` Buffalo/Niagara & West 140–143,147 · `roc` Rochester & Area 144–146
+  · `cny` Central NY 130–139,148,149 (incl. Ithaca, Elmira, Corning, Hornell, Seneca Falls, Auburn, Utica, Binghamton, Watertown;
+  148 moved from Rochester on 2026-12-13 at Matt's ask, same as SeaRover) ·
   `alb` Albany & North 120–123,128,129. Everything else (Hudson Valley, NYC, ZIP3 127) is out.
 - Tabs, two rows (`TAB_ROWS` in the template). Top: Money in Motion, General Briefings (default view), Business, SEC Filings,
   Service Providers, Faith. Bottom: Sports (leftmost, per Matt), Culture, History, Politics, Officials, Sources.

@@ -26,8 +26,8 @@ def region(z):
     try: z3 = int(str(z)[:3])
     except ValueError: return None
     if z3 in (140, 141, 142, 143, 147): return "buf"
-    if z3 in (144, 145, 146, 148): return "roc"
-    if 130 <= z3 <= 139 or z3 == 149: return "cny"
+    if z3 in (144, 145, 146): return "roc"
+    if 130 <= z3 <= 139 or z3 in (148, 149): return "cny"
     if z3 in (120, 121, 122, 123, 128, 129): return "alb"
     return None
 
