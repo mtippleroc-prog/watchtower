@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-15",
- "since": "2026-08-17",
+ "updated": "2026-12-16",
+ "since": "2026-08-18",
  "companies": {
   "MTB": {
    "status": "watch",
@@ -983,17 +983,6 @@
    ],
    "desc": "8-K",
    "url": "https://www.sec.gov/Archives/edgar/data/357301/000114036126033567/ef20080589_8k.htm"
-  },
-  {
-   "d": "2026-08-17",
-   "tk": "VUZI",
-   "form": "8-K",
-   "items": [
-    "2.02 Results",
-    "9.01 Exhibits"
-   ],
-   "desc": "FORM 8-K",
-   "url": "https://www.sec.gov/Archives/edgar/data/1463972/000110465926097887/tm2623396d1_8k.htm"
   }
  ]
 }
