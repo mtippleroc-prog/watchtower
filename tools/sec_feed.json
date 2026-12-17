@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-16",
- "since": "2026-08-18",
+ "updated": "2026-12-17",
+ "since": "2026-08-19",
  "companies": {
   "MTB": {
    "status": "watch",
@@ -214,6 +214,17 @@
   }
  },
  "filings": [
+  {
+   "d": "2026-12-16",
+   "tk": "CHMG",
+   "form": "8-K",
+   "items": [
+    "5.03 Bylaws/charter change",
+    "9.01 Exhibits"
+   ],
+   "desc": "FORM 8-K",
+   "url": "https://www.sec.gov/Archives/edgar/data/763563/000117184326008086/f8k_121626.htm"
+  },
   {
    "d": "2026-12-14",
    "tk": "PLUG",
@@ -972,17 +983,6 @@
    ],
    "desc": "FORM 8-K",
    "url": "https://www.sec.gov/Archives/edgar/data/763563/000117184326005651/f8k_081926.htm"
-  },
-  {
-   "d": "2026-08-18",
-   "tk": "TRST",
-   "form": "8-K",
-   "items": [
-    "8.01 Other events",
-    "9.01 Exhibits"
-   ],
-   "desc": "8-K",
-   "url": "https://www.sec.gov/Archives/edgar/data/357301/000114036126033567/ef20080589_8k.htm"
   }
  ]
 }
