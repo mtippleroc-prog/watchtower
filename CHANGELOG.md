@@ -1,5 +1,22 @@
 # WatchTower changelog
 
+## 2026-12-17: Refresh (since Dec. 14)
+
+- Money in Motion: 7 new deals. MacKenzie Scott's $1B Feeding America gift reaches three regional food banks: Regional Food Bank of
+  Northeastern NY $6.25M, Food Bank of Central New York $5M, Foodlink $4.5M. Phillip H. Morse (NAMIC founder) $5M planned gift to the
+  Glens Falls YMCA. Edmund Optics buys Rochester Precision Optics (seller: owner Ken Solinsky; terms undisclosed). Best Western Inn at
+  Rochester Airport sold for $5M (seller Kayatin of Rochester, Inc.). Whitestone's $97.6M Keystone at Gates townhomes (COMIDA vote not confirmed).
+- Briefing: 14 new items. Business (7): Mott sentenced to 36 months; UR 24-hour strike; Investigative Post on Buffalo construction costs;
+  Jamestown DoubleTree IDA loan write-off; Upstate annex forum (SHA land); St. Peter's buys Saint Rose's Lally Building ($3M); Ellis/St. Peter's
+  deadline extended. Leadership (3): Advocate Drum (Fipps), Alfred University CFO (Sweeney), Albany Med CEO search. Government (3): Buffalo
+  $107.8M capital projects; Niagara Falls budget not adopted; Palmyra-Macedon and Naples school projects. Culture: Syracuse aquarium opening.
+- SEC: GlobalFoundries 6-K (Fab 8.2 operating agreement). Plug Power 8-K (Dec. 14, Item 5.02) not read: sec.gov unreachable this pass.
+  Feed updated Dec. 17; Chemung bylaws 8-K skipped as routine.
+- Officials: no changes. Chili supervisor recount and AD-126 state certification still not confirmed.
+- Sports: 7 news items (Bills 40-37 at Green Bay; Sabres OT wins at Ottawa and vs. Calgary; UB loses Frisco Classic; Syracuse 104-47 Canisius;
+  Siena 78-77 Monmouth; Section V basketball); Bills and Sabres cards updated.
+- Not confirmed: Business First (Dec. 14-16) and Times Union stories (blocked); FeedMore WNY's Scott gift; others listed in nextUp.
+
 ## 2026-12-13: ZIP3 148 (Ithaca area) moves from Rochester & Area to Central NY
 
 - At Matt's ask, ZIPs starting 148 (Ithaca, Corning, Horseheads, Hornell, Bath, Watkins Glen, Wellsville, Hammondsport) now
