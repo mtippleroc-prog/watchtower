@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-17",
- "since": "2026-08-19",
+ "updated": "2026-12-18",
+ "since": "2026-08-20",
  "companies": {
   "MTB": {
    "status": "watch",
@@ -972,17 +972,6 @@
    ],
    "desc": "8-K",
    "url": "https://www.sec.gov/Archives/edgar/data/716314/000119312526369611/d131891d8k.htm"
-  },
-  {
-   "d": "2026-08-19",
-   "tk": "CHMG",
-   "form": "8-K",
-   "items": [
-    "8.01 Other events",
-    "9.01 Exhibits"
-   ],
-   "desc": "FORM 8-K",
-   "url": "https://www.sec.gov/Archives/edgar/data/763563/000117184326005651/f8k_081926.htm"
   }
  ]
 }
