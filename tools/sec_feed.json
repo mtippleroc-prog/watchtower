@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-18",
- "since": "2026-08-20",
+ "updated": "2026-12-19",
+ "since": "2026-08-21",
  "companies": {
   "MTB": {
    "status": "watch",
@@ -214,6 +214,43 @@
   }
  },
  "filings": [
+  {
+   "d": "2026-12-18",
+   "tk": "TRNS",
+   "form": "8-K",
+   "items": [
+    "5.02 Officer/director change"
+   ],
+   "desc": "CURRENT REPORT",
+   "url": "https://www.sec.gov/Archives/edgar/data/99302/000120677426000645/trns4732611-8k.htm"
+  },
+  {
+   "d": "2026-12-18",
+   "tk": "NBTB",
+   "form": "8-K",
+   "items": [
+    "5.02 Officer/director change",
+    "9.01 Exhibits"
+   ],
+   "desc": "8-K",
+   "url": "https://www.sec.gov/Archives/edgar/data/790359/000114036126048856/ef20088084_8k.htm"
+  },
+  {
+   "d": "2026-12-18",
+   "tk": "MOG.A",
+   "form": "DEFA14A",
+   "items": [],
+   "desc": "DEFA14A",
+   "url": "https://www.sec.gov/Archives/edgar/data/67887/000162828026080282/moogproxy-fy2026xadditiona.htm"
+  },
+  {
+   "d": "2026-12-18",
+   "tk": "MOG.A",
+   "form": "DEF 14A",
+   "items": [],
+   "desc": "DEF 14A",
+   "url": "https://www.sec.gov/Archives/edgar/data/67887/000162828026080273/mog-20261218.htm"
+  },
   {
    "d": "2026-12-16",
    "tk": "CHMG",
