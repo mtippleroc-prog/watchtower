@@ -1,5 +1,19 @@
 # WatchTower changelog
 
+## 2026-12-21: Refresh (since Dec. 17)
+
+- Money in Motion: 4 new deals. George Karpus and Kathy Popham-Karpus commit $50M to UR's Wilmot Cancer Institute (Karpus Family
+  Cancer Research Center). MacKenzie Scott gives Say Yes Buffalo $20M (Yield Giving) and FeedMore WNY $5.5M (Feeding America gift).
+  Cornerstone Community FCU to absorb Alliance Niagara FCU (member-owned; Alliance members vote Jan. 28).
+- Briefing: 5 new items. Business (1): L3Harris $6B Army radio contract extension (Rochester). Donations (1): Bank of America $100K
+  to Holy Childhood. Leadership (2): Houghton president Wayne Lewis stepping down June 30; SU provost Lois Agnew retiring (Dec. 3,
+  missed earlier). Government (1): Tops gunman federal trial testimony ends. Aquarium item updated: it opened Dec. 18.
+- SEC: Plug Power (Kimberly Henderson joins board), Transcat (CIO resigns), NBT (executive agreement amendments). Moog DEF 14A
+  not read. Feed updated Dec. 19.
+- Officials: no changes. Chili supervisor recount and AD-126 state certification still not confirmed.
+- Sports: 2 news items (Bills 34-28 over Chicago, AFC East clinched; Sabres 4-3 OT over Montreal); Bills and Sabres cards updated.
+- Not confirmed: WAMC and BTPM local politics items, Business First Dec. 16-20 stories, Daily Gazette (blocked); listed in nextUp.
+
 ## 2026-12-17: Refresh (since Dec. 14)
 
 - Money in Motion: 7 new deals. MacKenzie Scott's $1B Feeding America gift reaches three regional food banks: Regional Food Bank of
