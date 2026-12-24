@@ -1,5 +1,20 @@
 # WatchTower changelog
 
+## 2026-12-24: Refresh (since Dec. 21)
+
+- Money in Motion: 7 new deals. State ACHIEVE prizes: Downtown Buffalo 24/7 and Albany's Capital Catalyst ($45M each), CNY Blueways
+  of Opportunity and North Country Next Gen NY ($30M each). Allient (Amherst) to buy Micronix USA (sellers not named; founders Manfred
+  and Kathryn Schneider join Allient). QED Technologies buys Arizona Optical Metrology (sellers not named; founder Jim Burge becomes CTO).
+  Koutsandreas brothers buy Alton's Restaurant and Columns Banquet for $3.8M from the founders, their father and uncle. Jamestown
+  DoubleTree under contract to an unnamed Florida buyer (seller Hamister Group; lenders writing off debts).
+- Briefing: 4 new items. Business (2): 617Main food hall ownership fight; Kelton Enterprises buys the BBB's Amherst building ($1.07M).
+  Government (2): Tops gunman guilty on all 27 federal counts (penalty phase Jan. 11); $350M+ REDC awards by region.
+- SEC: Paychex fiscal Q2 results; Community Financial System CEO contract through 2029 and 2027 buyback. Feed updated Dec. 24.
+- Officials: no changes. Chili supervisor recount and AD-126 state certification still not confirmed.
+- Sports: 1 news item (Sabres 4-3 at Pittsburgh, sixth straight win); Sabres card updated.
+- Not confirmed: Buffalo Philharmonic leader retirement (WGRZ page failed), Times Union Capital Catalyst story (blocked),
+  Business First article bodies (paywall); listed in nextUp.
+
 ## 2026-12-21: Refresh (since Dec. 17)
 
 - Money in Motion: 4 new deals. George Karpus and Kathy Popham-Karpus commit $50M to UR's Wilmot Cancer Institute (Karpus Family
