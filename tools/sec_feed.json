@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-25",
- "since": "2026-08-27",
+ "updated": "2026-12-26",
+ "since": "2026-08-28",
  "companies": {
   "MTB": {
    "status": "watch",
@@ -1030,16 +1030,6 @@
    "items": [],
    "desc": "DEF 14A",
    "url": "https://www.sec.gov/Archives/edgar/data/723531/000119312526382805/d111983ddef14a.htm"
-  },
-  {
-   "d": "2026-08-27",
-   "tk": "GHM",
-   "form": "8-K",
-   "items": [
-    "5.07 Shareholder vote"
-   ],
-   "desc": "8-K",
-   "url": "https://www.sec.gov/Archives/edgar/data/716314/000119312526369611/d131891d8k.htm"
   }
  ]
 }
