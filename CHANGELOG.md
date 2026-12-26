@@ -1,5 +1,21 @@
 # WatchTower changelog
 
+## 2026-12-26: Refresh on request (since Dec. 24)
+
+- Money in Motion: 1 new deal. OneGroup (Community Financial System) adds CH Insurance, Syracuse (family-owned; owners not named, led by Joe
+  Convertino Sr. and Jr.; price not disclosed). Updated: Albany's $45M Capital Catalyst (site, developers, partners, 2029) and the Jamestown
+  DoubleTree sale (council loan vote Dec. 28, closing mid-January).
+- Briefing: 15 new items. Business (6): Tosh Collins Community Center cuts, Buffalo retail year, BFLO Store, East Adams financing adviser, and two
+  missed earlier (Plattsburgh Cares dissolving, Saratoga Casino data breach). Donations (3): GlobalFoundries-Malta grants, Children's Museum at
+  Saratoga, Bank of America to the Herkimer-Oneida community foundation (Dec. 15, missed earlier). Leadership (2): Nate Salzman, Brighton
+  supervisor from Jan. 1; ESF president Joanie Mahoney retiring (Oct. 6, missed earlier). Government (3): data center law, farm bill, Buffalo's
+  planned 13% levy increase. Culture (1): William Kennedy dies at 98.
+- SEC: Moog DEF 14A written up (Feb. 9 meeting; Gisel leaves the board). Feed updated Dec. 26; nothing filed after Dec. 22.
+- Officials: Brighton supervisor note updated. Chili supervisor recount and AD-126 state certification still not confirmed.
+- Sports: 3 news items (Bills 24-20 at Denver; Syracuse over Binghamton; Siena 104-72 over UAlbany); Bills and Syracuse cards updated.
+- Resolved from nextUp: the Buffalo Philharmonic retirement is Daniel Hart's, announced in April and already covered (Jennifer Barbee started Sept. 1).
+- Early signals: no December WARN filing for the four regions found on warnact.io.
+
 ## 2026-12-24: Refresh (since Dec. 21)
 
 - Money in Motion: 7 new deals. State ACHIEVE prizes: Downtown Buffalo 24/7 and Albany's Capital Catalyst ($45M each), CNY Blueways
