@@ -1,5 +1,16 @@
 # WatchTower changelog
 
+## 2026-12-28: Refresh (since Dec. 26)
+
+- Quiet holiday window: no new Money in Motion deals found in any region.
+- Briefing: 3 new items. Business (1): Chef's Restaurant frozen food line (Billittier family; Dec. 24). Government (2): about $22M in state
+  CFA awards for Chautauqua County, incl. $675,000 for the Fenton History Center roof; Syracuse's Jan. 1 payroll system launch ($8M earlier failure).
+- SEC: feed updated Dec. 26; nothing filed after Dec. 22.
+- Officials: no changes. Chili supervisor recount and AD-126 state certification still not confirmed.
+- Sports: 1 news item (Sabres 5-1 over New Jersey, seventh straight win); Sabres card updated.
+- Early signals: no new in-region WARN filings found after Dec. 3 (warnact.io); existing HRI, Goodyear and Empire Merchants items already listed.
+- Pending: Jamestown City Council's Dec. 28 vote on the DoubleTree loan (result after this pass).
+
 ## 2026-12-26: Refresh on request (since Dec. 24)
 
 - Money in Motion: 1 new deal. OneGroup (Community Financial System) adds CH Insurance, Syracuse (family-owned; owners not named, led by Joe
