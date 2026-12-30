@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-29",
- "since": "2026-08-31",
+ "updated": "2026-12-30",
+ "since": "2026-09-01",
  "companies": {
   "MTB": {
    "status": "watch",
@@ -214,6 +214,17 @@
   }
  },
  "filings": [
+  {
+   "d": "2026-12-29",
+   "tk": "TRNS",
+   "form": "8-K",
+   "items": [
+    "5.02 Officer/director change",
+    "9.01 Exhibits"
+   ],
+   "desc": "8-K",
+   "url": "https://www.sec.gov/Archives/edgar/data/99302/000162828026081423/trns-20261221.htm"
+  },
   {
    "d": "2026-12-22",
    "tk": "PAYX",
