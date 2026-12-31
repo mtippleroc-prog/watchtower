@@ -7,7 +7,7 @@
   first Buffalo year; Brown and White Ventures invests in Turbo Manufacturing Group (amount not seen). Leadership/government (1): Schenectady
   Council Member Carmel Patrick resigns effective Jan. 1.
 - Lead story on Today: Karpus family $50M to Wilmot Cancer Institute (Dec. 18, local target).
-- SEC: feed updated Dec. 30; no material filings after Dec. 28 added.
+- SEC: feed updated Dec. 30. One new filing: Transcat (TRNS) 8-K, Dec. 29, Item 5.02 officer/director change; filing could not be opened, so not written up.
 - Officials: no changes. Chili supervisor recount and AD-126 certification still not confirmed.
 - Sports: Sabres lose 6-2 to Detroit (Dec. 28), ending the seven-game streak; card updated to 20-14-5.
 - Not read this pass (blocked): Buffalo Business First and WGRZ indexes, WXXI, Syracuse.com, the RBJ Turbo Manufacturing article.
