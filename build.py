@@ -4,6 +4,13 @@ import pathlib, re, subprocess, sys
 root = pathlib.Path(__file__).parent
 data = (root/'app'/'data.js').read_text()
 tpl = (root/'app'/'app_template.html').read_text()
+# every sale or gift must say where the thing bought or funded is; the lead story on Today depends on it
+deals = data[data.index('  deals: ['):data.index('  officials: [')]
+unmarked = [l.strip()[:150] for l in deals.splitlines()
+            if re.search(r'"t": ?"(ma|cre|phil)"', l) and not re.search(r'"loc": ?"(in|out)"', l)]
+if unmarked:
+    print('\n'.join(unmarked))
+    sys.exit('BUILD FAILED: add "loc": "in" or "out" to the deals above (REFRESH_INSTRUCTIONS.md, Money in Motion)')
 assert '/*DATA*/' in tpl, 'template is missing the /*DATA*/ placeholder'
 html = tpl.replace('/*DATA*/', data)
 # inline the SEC EDGAR feed (tools/sec_feed.json, refreshed by .github/workflows/sec.yml) for the SEC Filings tab

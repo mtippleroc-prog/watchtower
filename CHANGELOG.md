@@ -1,5 +1,13 @@
 # WatchTower changelog
 
+## 2026-12-30: Redesign
+
+- Twelve tabs grouped into five sections (Today, Money, Business, Public life, Community); a bottom bar on phones. Old links still work.
+- Today opens with a lighthouse scene and a lead story: the largest disclosed sale or gift of the past 14 days whose target is local.
+- Region picker is now the canal line, west to east. All pages share one layout; long lists open on request.
+- New required field `loc` ("in"/"out") on every sale and gift (55 marked; 4 are local buyers of outside targets). The build stops if one is missing.
+- Public copy: the unlock page now keeps the phone layout after opening.
+
 ## 2026-12-28: Refresh (since Dec. 26)
 
 - Quiet holiday window: no new Money in Motion deals found in any region.

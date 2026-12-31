@@ -42,8 +42,13 @@ SeaRover's regions.
   · `cny` Central NY 130–139,148,149 (incl. Ithaca, Elmira, Corning, Hornell, Seneca Falls, Auburn, Utica, Binghamton, Watertown;
   148 moved from Rochester on 2026-12-13 at Matt's ask, same as SeaRover) ·
   `alb` Albany & North 120–123,128,129. Everything else (Hudson Valley, NYC, ZIP3 127) is out.
-- Tabs, two rows (`TAB_ROWS` in the template). Top: Money in Motion, General Briefings (default view), Business, SEC Filings,
-  Service Providers, Faith. Bottom: Sports (leftmost, per Matt), Culture, History, Politics, Officials, Sources.
+- Five sections (`SECTIONS` in the template; design approved by Matt, Dec. 30, 2026): Today (General Briefings, default view) · Money
+  (Money in Motion, SEC Filings) · Business (Business, Service Providers) · Public life (Politics, Officials) · Community (Sports first,
+  per Matt, then Culture, Faith, History). Sources is linked in the footer. Every page keeps its old `#` link.
+- Lead story on Today: the largest disclosed sale or gift of the past 14 days whose **target is in the four regions** (`"loc": "in"`).
+  Local companies buying elsewhere never lead (Matt, Dec. 30, 2026).
+- Design: the canal line (Buffalo to Albany, west to east) is the region picker, the step under the lead scene and the History timeline.
+  One typeface family (Archivo) plus Source Serif 4 for History; region colors carry meaning. No small all-caps labels or typewriter text.
 - General Briefings emphasizes business, donations and leadership turnover; politics is a short strip there (full coverage on the Politics tab).
 
 ## Where things live

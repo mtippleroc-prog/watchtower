@@ -17,6 +17,17 @@ Search each region separately; a combined query returns thin results.
 - Real estate (`cre`): commercial and multifamily sales of about $5M+; big listings get `"listing": true`.
 - For every deal fill `who` (sellers or donors by name, or say they're not named), and where they are named add `bg`:
   public professional background (companies, roles, boards, prior gifts) with a source. Never add personal contact details. Amounts in $ millions; `null` if undisclosed.
+- **Mark every `ma`, `cre` and `phil` deal with `loc` (required; the build fails without it).** It says where the thing bought or
+  funded is, not where the buyer or donor is:
+  - `"loc": "in"`: the company, property or cause is in one of the four regions, whoever is paying (Edmund Optics of N.J. buying
+    Rochester Precision Optics; MacKenzie Scott giving to Say Yes Buffalo).
+  - `"loc": "out"`: a local company buying, or a local donor funding, something outside the four regions (Allient of Amherst buying
+    California's Micronix; National Fuel buying an Ohio utility). Keep these in Money in Motion; they are labeled there.
+  - A company with several sites counts by its headquarters or main operation. If you can't tell, use `"out"` and say so in the report.
+- **Lead story on Today (Matt, Dec. 30, 2026): local targets only.** The app picks it: the largest disclosed `ma`, `cre` or `phil` deal
+  marked `"loc": "in"` in the 14 days before `asOf`, never a `listing`. `cap` projects and state awards don't lead; they show under
+  "Largest project" for their region. So get `amt`, `d` and `loc` right, and put the deal's most local region first in `r`.
+- For a news item about a local company's purchase elsewhere, add `"loc": "out"` so it can't be a region's "Latest headline" on Today.
 
 **Public companies (`DATA.pubcos`, `DATA.filings`) — shown in the SEC Filings tab** (which also lists every filing in `tools/sec_feed.json`, inlined by the build).
 - Watchlist = public companies headquartered in the four regions (`pubcos`: `n`, `tk`, `ex`, `hq`, `r`, `ind`, `src` = a recent filing
@@ -34,7 +45,7 @@ Search each region separately; a combined query returns thin results.
 - `filings` fields: `d`, `tk`, `form` ("8-K", "10-Q", "DEF 14A", "Release"), `k`, `r`, `h`, `s`, `src`. Numbers exactly as filed.
   Keep about 12 months; when a deal also has named sellers or donors in-region, add it to Money in Motion as well.
 
-**Early signals (`DATA.signals`) — shown in General Briefings. Significant items only.**
+**Early signals (`DATA.signals`) — shown beside the news on Today. Significant items only.**
 - `warn`: NY WARN notices for in-region sites (closures, or layoffs of about 25+). Check the NYS DOL WARN page and trackers
   (warnact.io, layoffnext.com, kadoa.com) plus local news; prefer the DOL listing as `src` when it opens. Note any link to a
   sale, merger or transfer.
@@ -121,11 +132,12 @@ leadership or ownership changes (sales, mergers). Sourced facts only.
 
 ## 4. Build, save, publish
 1. `python3 build.py` — stop and fix if it fails.
-2. Add a dated entry to `CHANGELOG.md` (counts of new deals, business/donation/leadership/government news, races resolved, anything notable).
-3. `git add -A && git commit -m "Refresh YYYY-MM-DD" && git push origin main`.
-4. Publish `dist/watchtower.html` to the live app URL with the Artifact tool (`url` set; no `icon`).
-5. Refresh the public copy: attach `mtippleroc-prog/watchtower-public` (add_repo, access push) and clone it, then
+2. Check the lead story on Today: it must be a sale or gift whose target is in the four regions. Name it in the report.
+3. Add a dated entry to `CHANGELOG.md` (counts of new deals, business/donation/leadership/government news, races resolved, anything notable).
+4. `git add -A && git commit -m "Refresh YYYY-MM-DD" && git push origin main`.
+5. Publish `dist/watchtower.html` to the live app URL with the Artifact tool (`url` set; no `icon`).
+6. Refresh the public copy: attach `mtippleroc-prog/watchtower-public` (add_repo, access push) and clone it, then
    `WT_PASSCODE=<from the task prompt> python3 tools/build_public.py dist/watchtower.html <clone>`; check index.html and
    README.md don't contain the passcode, commit "Refresh, research as of <asOf>" and push. If the repo can't be attached
    or pushed, say so in the report; the main app is already published.
-6. Report in two or three sentences: what's new, the biggest deals, gifts and leadership changes, and anything that couldn't be confirmed.
+7. Report in two or three sentences: what's new, the biggest deals, gifts and leadership changes, and anything that couldn't be confirmed.

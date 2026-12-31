@@ -1,18 +1,19 @@
 <meta charset="utf-8">
 <title>WatchTower</title>
+<meta name="claude:search" content="WatchTower: a read-only research view of Upstate New York. Deals, gifts, business news, SEC filings, officials, sports, culture, faith and history, by region (Buffalo, Rochester, Central NY, Albany). Opens on a lighthouse scene with the largest recent local sale or gift; a canal line picks the region.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <style>
-/* Layout: sticky masthead (name + region switch with ZIP3 codes) over a tab rail; one reading column, cards only for people and entries. */
+/* Layout: slim header with five sections and the canal line (region picker, west to east); lead story band, four region columns, then the feed. Phones get a bottom section bar. */
 :root{
-  --bg:#f3f5f4; --surface:#ffffff; --ink:#18211f; --muted:#5a6662; --line:#d8dedb; --accent:#1d5b57; --accent-ink:#ffffff; --tabbg:#e7ecea; --tabhover:#dfe6e3;
-  --buf:#2a5aa6; --roc:#9a7210; --cny:#c0521d; --alb:#2f6f45;
+  --bg:#ffffff; --surface:#f2f6f5; --ink:#18211f; --muted:#5a6662; --line:#d8dedb; --accent:#1d5b57; --accent-ink:#ffffff; --tabbg:#e7ecea; --tabhover:#dfe6e3;
+  --buf:#2a5aa6; --roc:#87640c; --cny:#b34a18; --alb:#2f6f45;
   --dem:#2b5fb4; --rep:#b23a3a; --unk:#7a817e;
   --display:"Archivo","Arial Narrow",system-ui,sans-serif;
-  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
   --serif:"Source Serif 4",Georgia,serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --mono:var(--body);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#111816; --surface:#18211f; --ink:#e6ecea; --muted:#9aa7a2; --line:#2b3633; --accent:#6fc2b8; --accent-ink:#0d1513; --tabbg:#1f2a27; --tabhover:#26332f;
@@ -32,39 +33,22 @@ h1 span{color:var(--accent)}
 .brand{display:flex;align-items:center;gap:8px;min-width:0}
 .logo{width:34px;height:34px;flex:0 0 auto}
 .logo .tw{fill:var(--ink)} .logo .win{fill:var(--surface)} .logo .lamp{fill:#e0b24a} .logo .beam{fill:var(--accent);opacity:.3}
-h1 .tag{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-left:6px;vertical-align:middle}
+h1 .tag{font:500 11px var(--mono);color:var(--muted);margin-left:6px;vertical-align:middle}
 .asof{font:12px var(--mono);color:var(--muted)}
 .regions{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
 .regions::-webkit-scrollbar{display:none}
-.rchip{flex:0 0 auto;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer;text-align:left;font:600 13px var(--body);display:flex;flex-direction:column;gap:1px}
-.rchip small{font:11px var(--mono);color:var(--muted);font-weight:400}
-.rchip[aria-pressed="true"]{border-color:var(--rc,var(--accent));box-shadow:inset 0 -3px 0 var(--rc,var(--accent));background:var(--surface)}
-.tabs{display:flex;flex-direction:column;gap:3px;margin-bottom:-1px;padding-top:4px}
-.tabrow{display:flex;gap:3px;overflow-x:auto;scrollbar-width:none;align-items:flex-end}
-.tabrow::-webkit-scrollbar{display:none}
-.tabrow:first-child .tab{border-bottom:1px solid var(--line);border-radius:9px}
-.tabrow:first-child .tab[aria-current="page"]{padding-bottom:7px}
 .tab{flex:0 0 auto;padding:8px 9px 7px;font:600 14px var(--display);font-stretch:90%;color:var(--muted);text-decoration:none;background:var(--tabbg);border:1px solid var(--line);border-bottom:none;border-radius:9px 9px 0 0;transition:background .15s,color .15s}
 .tab:hover{color:var(--ink);background:var(--tabhover)}
 .tab[aria-current="page"]{color:var(--ink);background:var(--bg);padding-bottom:9px;box-shadow:inset 0 3px 0 var(--accent);position:relative;z-index:1}
-.tab:focus-visible,.rchip:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tab:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 main{padding-block:18px 48px}
 h2{font:700 24px/1.15 var(--display);font-stretch:88%;margin:0 0 4px;text-wrap:balance}
 h3{font:700 16px/1.25 var(--display);font-stretch:92%;margin:0;text-wrap:balance}
 .lede{color:var(--muted);margin:0 0 18px;max-width:65ch}
-.eyebrow{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 section+section{margin-top:28px}
-.sechead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px;flex-wrap:wrap}
 /* news */
 .feed{display:flex;flex-direction:column;border-top:1px solid var(--line)}
-.item{display:grid;grid-template-columns:76px 1fr;gap:12px;padding-block:12px;border-bottom:1px solid var(--line)}
-.item time{font:12px/1.4 var(--mono);color:var(--muted);padding-top:2px}
-.item .body{min-width:0}
-.item p{margin:4px 0 6px;max-width:68ch}
-.meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--muted)}
-.dot{display:inline-flex;align-items:center;gap:4px;font:11px var(--mono)}
-.dot::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
-.cat{font:500 10.5px var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:1px 6px;border-radius:4px;border:1px solid var(--line)}
+.cat{font:500 10.5px var(--mono);padding:1px 6px;border-radius:4px;border:1px solid var(--line)}
 .src{font-size:12px}
 .filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .fbtn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:4px 11px;font:500 13px var(--body);cursor:pointer}
@@ -73,63 +57,35 @@ section+section{margin-top:28px}
 .search{width:100%;max-width:420px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:15px var(--body);margin-bottom:10px}
 .group{margin-top:18px}
 .group>h3{margin-bottom:8px;display:flex;gap:8px;align-items:baseline}
-.group>h3 .count{font:12px var(--mono);color:var(--muted)}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:5px;min-width:0}
-.card .top{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
 .party{flex:0 0 auto;font:700 11px var(--mono);border-radius:4px;padding:2px 6px;color:var(--surface);background:var(--unk)}
 .party.D{background:var(--dem)}.party.R{background:var(--rep)}
 .office{font-size:13px;color:var(--muted)}
 .res{font-size:13px;border-left:3px solid var(--accent);padding-left:8px}
 .note{font-size:13px;margin:0}
-.kv{font:12px var(--mono);color:var(--muted)}
 /* business */
-.split{display:grid;grid-template-columns:1fr;gap:18px}
 @media(min-width:760px){.split{grid-template-columns:1.1fr .9fr}}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
-.tags li{font-size:12.5px;padding:3px 9px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
-.bars{display:flex;flex-direction:column;gap:5px}
-.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:13px}
-.bar .lbl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bar .lbl small{color:var(--muted);margin-left:4px}
-.bar .num{font:12px var(--mono);font-variant-numeric:tabular-nums;color:var(--muted)}
-.bar .track{grid-column:1/-1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
-.bar .fill{height:100%;background:var(--rc,var(--accent));border-radius:3px}
 .plain{margin:0;padding-left:18px}.plain li{margin-bottom:4px}
 .fine{font-size:12px;color:var(--muted);margin-top:8px}
 /* faith & history */
 .entries{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
 .lead{font:500 12px var(--mono);color:var(--muted)}
 .thesis{font:400 21px/1.4 var(--serif);max-width:60ch;margin:4px 0 18px;text-wrap:pretty}
-.timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--rc,var(--accent));margin-left:6px}
-.timeline li{position:relative;padding:0 0 16px 18px}
-.timeline li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--rc,var(--accent))}
-.timeline .when{font:500 12px var(--mono);color:var(--muted)}
-.timeline p{font:16px/1.6 var(--serif);margin:2px 0 0;max-width:66ch}
 .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px 18px;margin:0;padding:0;list-style:none}
 .people b{font-family:var(--display);font-stretch:92%}
 .people span{display:block;font-size:13px;color:var(--muted)}
 .story{font:italic 16px/1.6 var(--serif);margin:8px 0;max-width:66ch}
-section+.regionblock{margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
-.regionblock+.regionblock{margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
-.rtitle{display:flex;align-items:center;gap:8px;margin-bottom:12px}
-.rtitle::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--rc)}
 .empty{color:var(--muted);font-style:italic}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:10px}
 .tile{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;cursor:pointer;color:var(--ink);font:inherit}
 .tile b{font:800 26px/1.1 var(--display);font-stretch:85%;font-variant-numeric:tabular-nums}
-.tile .tsum{font:12px var(--mono);color:var(--muted)}
 .tile[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent)}
-.rsplit{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 12px;color:var(--muted)}
-.dtop{display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
-.dtop h3{min-width:0}
 .amt{flex:0 0 auto;font:600 14px var(--mono);font-variant-numeric:tabular-nums;color:var(--accent)}
 .amt.na{color:var(--muted);font-weight:400;font-size:12px}
 .parties{font-size:13px;color:var(--muted);margin-top:2px}
 .size{font:500 12.5px var(--mono);font-variant-numeric:tabular-nums;color:var(--ink)}
 .web{font-weight:600;font-size:12.5px}
 .who{display:flex;gap:8px;align-items:baseline;margin-top:6px;padding:6px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-size:13.5px;font-weight:500}
-.who .wl{flex:0 0 auto;font:600 10.5px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+.who .wl{flex:0 0 auto;font:600 10.5px var(--mono);color:var(--accent)}
 .who.na{font-weight:400;color:var(--muted)}
 /* sports */
 .roster{list-style:none;margin:4px 0 2px;padding:6px 0 0;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:3px}
@@ -138,16 +94,350 @@ section+.regionblock{margin-top:36px;padding-top:24px;border-top:1px solid var(-
 .roster span{color:var(--muted)}
 @media (max-width:520px){.item{grid-template-columns:1fr;gap:2px}.thesis{font-size:18px}h2{font-size:21px}}
 @media (prefers-reduced-motion:no-preference){.card,.item{transition:background .15s}}
+
+/* ---- canal redesign ---- */
+body{font-size:16px;line-height:1.55}
+.wrap{max-width:1160px}
+h2{font-size:30px;font-stretch:82%;font-weight:750}
+h3,h4{font-family:var(--display)}
+.hd{background:var(--bg);border-bottom:0;box-shadow:0 1px 0 var(--line)}
+.hd .mast{padding-block:10px 6px;flex-wrap:nowrap;justify-content:flex-start;gap:28px}
+.brand{text-decoration:none;color:inherit}
+.hd h1{font-size:21px;white-space:nowrap}
+.hd .asof{margin-left:auto;font-size:13px;white-space:nowrap}
+.secs{display:flex;gap:4px}
+.secs a{display:flex;align-items:center;padding:8px 12px;border-radius:6px;font-weight:600;font-size:15px;color:var(--muted);text-decoration:none;white-space:nowrap}
+.secs a:hover{color:var(--ink);background:var(--surface)}
+.secs a[aria-current="true"]{color:var(--ink);background:var(--tabbg)}
+.secs svg{display:none}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* the canal: one line stepping down from Buffalo to Albany */
+.canal{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));align-items:start;padding-bottom:6px}
+.lock{border:0;background:none;color:var(--ink);font:600 15px/1.2 var(--display);text-align:left;cursor:pointer;padding:0;min-width:0}
+.lock span{display:block;padding:8px 10px 8px 0;white-space:nowrap}
+.lock.all span{padding:12px 22px 8px 0}
+.lock:not(.all){margin-top:calc(var(--i)*4px)}
+.lock:not(.all)::before{content:"";display:block;height:5px;background:var(--rc)}
+.lock:hover span{text-decoration:underline;text-underline-offset:4px}
+.lock:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lock[aria-pressed="false"]{font-weight:500;color:var(--muted)}
+.lock[aria-pressed="true"]{font-weight:750}
+.canal.one .lock[aria-pressed="false"]::before{background:var(--line)}
+/* lead */
+.leadband{background:#0f3d3b;color:#fff}
+.leadband .wrap{padding-block:34px 38px}
+.leadband h2{font-size:clamp(33px,5.2vw,62px);line-height:1.02;font-stretch:76%;font-weight:750;letter-spacing:-.012em;max-width:17em;margin:0}
+.leadband p{max-width:64ch;margin:16px 0 0;font-size:17px}
+.leadband .why{font-size:14.5px;margin-top:18px}
+.leadband a{color:#fff;text-underline-offset:3px}
+.leadband a:focus-visible{outline-color:#fff}
+/* four regions */
+.reach{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding-top:8px;margin-bottom:44px}
+.stretch{margin-top:calc(var(--i)*12px)}
+.stretch::before{content:"";display:block;height:14px;background:var(--rc)}
+.stretch>div{padding:12px 22px 0 0}
+.stretch h3{font-size:23px;font-stretch:82%;color:var(--rc)}
+.stretch dl{margin:0}
+.stretch dt{font-size:13px;color:var(--muted);margin-top:16px}
+.stretch dd{margin:2px 0 0;line-height:1.35}
+.stretch dd b{display:block;font:750 30px/1.1 var(--display);font-stretch:78%;margin-bottom:3px}
+.stretch dd a{color:var(--ink);text-decoration-color:var(--line);text-underline-offset:3px}
+.stretch dd a:hover{text-decoration-color:currentColor}
+/* feed */
+.desk{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:56px;align-items:start}
+.desk>*{min-width:0}
+.filters{gap:8px;margin-top:12px}
+.fbtn{border-radius:6px;padding:6px 12px;font-size:14px;background:var(--bg)}
+.day{display:grid;grid-template-columns:92px minmax(0,1fr);gap:0 18px;border-top:2px solid var(--ink);padding-top:12px;margin-bottom:20px}
+.day>h3{font-size:15px;font-weight:650;font-stretch:100%;line-height:1.5}
+.story2{padding-bottom:18px}
+.story2+.story2{border-top:1px solid var(--line);padding-top:14px}
+.story2 h4{margin:0;font-size:20px;line-height:1.22;font-weight:700;font-stretch:88%;text-wrap:pretty}
+.sum{margin:6px 0 7px;max-width:68ch}
+.facts{display:flex;flex-wrap:wrap;gap:3px 16px;font-size:14px;color:var(--muted)}
+.facts .rg{color:var(--c);font-weight:600}
+.src{font-size:inherit}
+.more{display:none;border:0;background:none;color:var(--accent);font:600 15px var(--body);padding:6px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.load{border:1px solid var(--ink);background:none;color:var(--ink);font:600 15px var(--body);border-radius:6px;padding:11px 18px;cursor:pointer}
+.load:hover{background:var(--surface)}
+/* side column */
+.side section+section{margin-top:36px}
+.side h2{font-size:23px;margin-bottom:6px}
+.side .fine{font-size:14px;margin:0 0 10px}
+.side details{border-top:1px solid var(--line);padding:9px 0}
+.side summary{cursor:pointer;list-style:none;font-weight:600;font-size:15px;line-height:1.35}
+.side summary::-webkit-details-marker{display:none}
+.side summary small{display:block;font-weight:400;font-size:13.5px;color:var(--muted)}
+.side summary:hover{text-decoration:underline;text-underline-offset:3px}
+.side details p{font-size:15px;margin:6px 0}
+.side .load{margin-top:8px}
+/* section sub-navigation */
+.subs{display:flex;gap:22px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:22px;scrollbar-width:none}
+.subs a{padding:8px 0;font-weight:600;color:var(--muted);text-decoration:none;white-space:nowrap}
+.subs a:hover{color:var(--ink)}
+.subs a[aria-current="page"]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--ink)}
+.subs a:focus-visible{outline-offset:-2px}
+/* money ledger */
+.kinds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:14px 0 14px}
+.kind{border:1px solid var(--line);background:none;color:var(--ink);border-radius:6px;text-align:left;padding:10px 12px;cursor:pointer;font:500 14px/1.35 var(--body)}
+.kind b{display:block;font:750 28px/1.1 var(--display);font-stretch:78%}
+.kind small{display:block;color:var(--muted);font-size:13px}
+.kind:hover{border-color:var(--muted)}
+.kind[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.kind[aria-pressed="true"] small{color:inherit}
+.kind:focus-visible,.load:focus-visible,.more:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ledger{border-top:2px solid var(--ink)}
+.entry{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 22px;padding:16px 0 18px;border-bottom:1px solid var(--line)}
+.entry .sumamt{font:750 32px/1.05 var(--display);font-stretch:76%;font-variant-numeric:tabular-nums}
+.entry .sumamt small{display:block;font:400 14px/1.5 var(--body);font-stretch:100%;color:var(--muted)}
+.entry .sumamt.na{font:500 16px/1.5 var(--body);font-stretch:100%;color:var(--muted)}
+.entry h3{font-size:20px;line-height:1.22;font-stretch:88%;text-wrap:pretty}
+.entry .parties{font-size:15px}
+.who{display:block;margin:8px 0 0;padding:0;border:0;background:none;font-size:16px;font-weight:400;max-width:68ch}
+.who .wl{font:700 16px var(--body);color:var(--ink)}
+.who.na{color:var(--muted)}
+.away{font-weight:600;color:var(--ink)}
+.foot{border-top:1px solid var(--line);padding-block:18px 32px;font-size:14px}
+@media (max-width:959px){.desk{grid-template-columns:minmax(0,1fr);gap:36px}.hd .asof{display:none}}
+@media (max-width:719px){
+  .hd .mast{padding-block:8px 4px}
+  .logo{width:28px;height:28px}
+  .lock{font-size:14px}
+  .lock span{padding:9px 4px 9px 0}
+  .lock.all span{padding:14px 12px 9px 0}
+  .hd .asof{display:inline;font-size:13px}
+  .secs{position:fixed;z-index:6;inset:auto 0 0;gap:0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+  .secs a{flex-direction:column;gap:2px;font-size:12px;padding:8px 0 7px;border-radius:0}
+  .secs a[aria-current="true"]{background:none;color:var(--accent);box-shadow:inset 0 3px 0 var(--accent)}
+  .secs svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .foot{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+  .leadband .wrap{padding-block:22px 24px}
+  .leadband p{font-size:16px;margin-top:12px}
+  .reach{grid-template-columns:minmax(0,1fr);gap:22px;margin-bottom:32px}
+  .stretch{margin-top:0;border-left:8px solid var(--rc)}
+  .stretch::before{display:none}
+  .stretch>div{padding:0 0 0 14px}
+  .stretch dt{margin-top:10px}
+  .stretch dd b{display:inline;font-size:22px;margin-right:6px}
+  .day{grid-template-columns:minmax(0,1fr)}
+  .day>h3{margin-bottom:6px}
+  .fbtn{padding:9px 13px}
+  .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}
+  .fbtn{flex:0 0 auto}
+  .clip:not(.open) .sum{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .clip .more{display:block}
+  .kinds{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kinds .kind:first-child{grid-column:1/-1}
+  .entry{grid-template-columns:minmax(0,1fr)}
+  .entry .sumamt small{display:inline;margin-left:8px}
+}
+/* ---- polish: lighthouse scene, route-map picker, tinted regions ---- */
+:root{--night:#0d3a3d;--night2:#082a2e}
+.canal{padding-bottom:8px;padding-top:2px}
+.lock:not(.all){margin-top:0;position:relative;padding-top:11px}
+.lock:not(.all)::before{position:absolute;top:5px;left:0;right:0;height:3px}
+.lock:not(.all)::after{content:"";position:absolute;top:0;left:0;width:13px;height:13px;box-sizing:border-box;border-radius:50%;background:var(--bg);border:3px solid var(--rc)}
+.lock[aria-pressed="true"]:not(.all)::after{background:var(--rc)}
+.canal.one .lock[aria-pressed="false"]::after{border-color:var(--line)}
+.lock.all span{padding:11px 22px 8px 0}
+.lock span{padding:7px 10px 6px 0}
+.leadband{position:relative;overflow:hidden;background:var(--night);border-bottom:8px solid var(--rc,var(--night))}
+.leadband.flow{border-bottom:0}
+.leadband .wrap{position:relative;z-index:1;padding-block:52px 56px;min-height:350px;box-sizing:border-box}
+.leadband h2{max-width:12.5em;text-shadow:0 1px 14px rgba(8,42,46,.45)}
+.leadband p{max-width:52ch}
+.leadband .why{color:#cfe0de}
+.scene{position:absolute;right:0;bottom:0;height:100%;width:100%;pointer-events:none}
+.scene.tower{width:1366px;right:max(0px,calc(50% - 683px));overflow:visible}
+.scene .ridge1{fill:#12494b}.scene .ridge2{fill:#0a3134}
+@media (prefers-reduced-motion:no-preference){.scene .ray{animation:lamp 1.4s ease-out both}@keyframes lamp{from{opacity:0}to{opacity:1}}}
+/* the band's lower edge steps down like the canal's locks */
+.reach{padding-top:0;gap:0;margin-top:-18px;margin-bottom:52px;align-items:stretch}
+.stretch{margin-top:0;position:relative;background:linear-gradient(#0a3134,#0a3134) 0 0/100% calc(var(--i)*14px) no-repeat,color-mix(in srgb,var(--rc) 8%,var(--bg));padding-top:calc(var(--i)*14px)}
+.stretch::before{height:9px}
+.stretch:first-child::after,.stretch:last-child::after{content:"";position:absolute;top:0;width:50vw;background:#0a3134;border-bottom:9px solid var(--rc);height:calc(var(--i)*14px)}
+.stretch:first-child::after{right:100%}
+.stretch:last-child::after{left:100%}
+body{overflow-x:clip}
+.stretch>div{padding:18px 20px 22px}
+.stretch h3{font-size:27px;font-stretch:78%;font-weight:750}
+.stretch dd b{font-size:36px;font-stretch:74%}
+.stretch dd a{text-decoration:none}
+.stretch dd a:hover{text-decoration:underline}
+.stretch dt{margin-top:18px}
+/* dates and stories */
+.day{border-top:1px solid var(--line);padding-top:18px;margin-bottom:10px;grid-template-columns:76px minmax(0,1fr)}
+.day>h3 time,.entry time{font-variant-numeric:tabular-nums}
+.day>h3 b{display:block;font:750 38px/1 var(--display);font-stretch:74%}
+.day>h3{font-weight:500;color:var(--muted);line-height:1.3}
+.day>h3 b{color:var(--ink)}
+.story2 h4{font-size:22px;font-stretch:84%}
+.story2 .sum{color:color-mix(in srgb,var(--ink) 82%,var(--bg))}
+.fbtn{border-radius:999px;padding:6px 14px}
+.side{background:var(--surface);padding:22px 22px 24px;border-radius:4px}
+.side .fbtn{padding:5px 11px}
+.side details{border-color:color-mix(in srgb,var(--ink) 14%,transparent)}
+/* money */
+.kinds{gap:0;border-bottom:1px solid var(--line);margin:18px 0 18px}
+.kind{border:0;border-radius:0;padding:12px 16px 16px 0;margin-right:16px;border-bottom:5px solid transparent;margin-bottom:-1px}
+.kind b{font-size:46px;font-stretch:74%;line-height:1}
+.kind:hover{border-bottom-color:var(--line)}
+.kind[aria-pressed="true"]{background:none;color:var(--ink);border-bottom-color:var(--accent)}
+.kind[aria-pressed="true"] b{color:var(--accent)}
+.kind[aria-pressed="true"] small{color:var(--muted)}
+.ledger{border-top:1px solid var(--line)}
+.entry{padding:22px 0 24px;grid-template-columns:170px minmax(0,1fr)}
+.entry .sumamt{font-size:42px;font-stretch:72%;color:var(--rc)}
+.entry .sumamt.na{font-size:16px}
+.entry h3{font-size:23px;font-stretch:84%}
+@media (max-width:959px){.side{margin-inline:-16px;border-radius:0}}
+@media (max-width:719px){
+  .lock span{padding:7px 4px 7px 0}.lock.all span{padding:11px 12px 7px 0}
+  .leadband .wrap{padding-block:26px 34px;min-height:0}
+  .scene.tower{width:390px;right:0}
+  .leadband h2{font-size:38px}
+  .leadband .why{padding-right:104px}
+  .reach{gap:0;margin-inline:-16px}
+  .stretch{border-left:0;padding-top:0;background:color-mix(in srgb,var(--rc) 8%,var(--bg))}
+  .stretch::before{display:block;height:6px}
+  .stretch:first-child::after,.stretch:last-child::after{display:none}
+  .stretch>div{padding:14px 16px 18px}
+  .stretch dt{margin-top:12px}
+  .stretch dd b{display:block;font-size:30px;margin:0 0 2px}
+  .day{grid-template-columns:minmax(0,1fr)}
+  .day>h3 b{display:inline;font-size:30px;margin-right:5px}
+  .kinds{display:flex;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
+  .kind{flex:0 0 auto;margin-right:20px;padding-right:0}
+  .kind b{font-size:38px}
+  .entry{grid-template-columns:minmax(0,1fr);padding:18px 0 20px}
+}
+/* ---- section pages: one shared grid ---- */
+.ptitle{font-size:44px;font-stretch:76%;line-height:1.05;margin-bottom:10px}
+.lede{max-width:70ch}
+.full{margin-top:44px}
+.full>h2{margin-bottom:10px}
+.rblock{margin-top:44px}
+.rblock+.rblock{margin-top:72px}
+.rh{border-top:9px solid var(--rc);background:color-mix(in srgb,var(--rc) 8%,var(--bg));padding:18px 22px 20px;margin-bottom:26px}
+.rh h3{font-size:34px;font-stretch:76%;font-weight:750;line-height:1.08;color:var(--rc)}
+.rh p{margin:8px 0 0;max-width:80ch}
+.sub{margin:0 0 12px;font-size:23px;font-stretch:82%;font-weight:700;line-height:1.2}
+.grp{display:grid;grid-template-columns:170px minmax(0,1fr);gap:0 22px;border-top:1px solid var(--line);padding:20px 0 26px}
+.grp:first-of-type{margin-top:18px}
+.gh h4{margin:0;font-size:21px;font-stretch:80%;font-weight:700;line-height:1.15;color:var(--rc,var(--ink))}
+.gh p{margin:6px 0 0;font-size:14px;line-height:1.4;color:var(--muted)}
+.gb{min-width:0}
+.ents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 36px}
+.ent{min-width:0}
+.ent h5{margin:0;font:700 20px/1.22 var(--display);font-stretch:86%;text-wrap:pretty}
+.ent p{margin:4px 0 0}
+.by{font-weight:600;font-size:15px;line-height:1.4}
+.ent .sum,.rel,.res{font-size:15.5px;line-height:1.5}
+.ent .sum{color:color-mix(in srgb,var(--ink) 82%,var(--bg))}
+.ent .facts{margin-top:7px}
+.size{font:400 15px/1.45 var(--body);color:var(--muted)}
+.fine{font-size:14px}
+.lede{text-wrap:pretty}
+.rh+.grp{border-top:0;margin-top:0;padding-top:0}
+.gb>p:first-child{margin-top:0}
+.web{font-size:inherit;font-weight:600}
+.roster{border:0;padding:0;margin:8px 0 0;gap:4px}
+.roster li{font-size:15px;line-height:1.45;color:color-mix(in srgb,var(--ink) 82%,var(--bg))}
+.roster b{color:var(--ink);font-stretch:100%}
+.rest{margin:0 0 18px}
+.rest>summary{cursor:pointer;display:inline-block;list-style:none;font-weight:600;border:1px solid var(--ink);border-radius:6px;padding:9px 16px;margin:6px 0 14px}
+.rest>summary::-webkit-details-marker{display:none}
+.rest>summary:hover{background:var(--surface)}
+.links{list-style:none;margin:0;padding:0;columns:2 280px;column-gap:36px}
+.links li{break-inside:avoid;padding:5px 0;line-height:1.4}
+/* employers */
+.inds{margin:0 0 24px;max-width:90ch}
+.emps{background:color-mix(in srgb,var(--rc) 8%,var(--bg));padding:20px 22px;margin-bottom:26px}
+.emps h4{margin:0 0 10px;font-size:23px;font-stretch:82%}
+.emp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:end;padding:7px 0;font-weight:600;font-size:15px;line-height:1.3}
+.emp small{display:block;font-weight:400;font-size:13.5px;color:var(--muted)}
+.emp b{font:750 22px/1.1 var(--display);font-stretch:76%;font-variant-numeric:tabular-nums}
+.emp i{grid-column:1/-1;height:7px;background:var(--rc);margin-top:5px;min-width:2px}
+/* politics */
+.seatrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;margin:24px 0 40px}
+.seats h3{font-size:18px;margin-bottom:10px}
+.blocks{display:flex;gap:4px;height:46px}
+.blocks i{flex:1 1 0;max-width:46px}
+.pD{background:var(--dem)}.pR{background:var(--rep)}.pU{background:var(--unk)}
+.seats p{margin:10px 0 0;color:var(--muted)}
+.seats p b{font:750 28px/1 var(--display);font-stretch:76%;color:var(--ink);margin-left:14px}
+.seats p b:first-child{margin-left:0}
+.pty{background:none;white-space:nowrap;margin-left:6px;font-weight:650}
+.pty.pD{color:var(--dem)}.pty.pR{color:var(--rep)}.pty.pU{color:var(--muted)}
+.res{border:0;padding:0}
+.search{max-width:520px;font-size:16px;padding:12px 14px;margin:4px 0 12px;background:var(--bg);border-color:var(--muted)}
+/* SEC */
+.cos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;border-top:1px solid var(--line)}
+.tile{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;align-items:start;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:14px 0;font-weight:600;font-size:15px;line-height:1.35}
+.tile b{font:750 27px/1 var(--display);font-stretch:72%;color:var(--rc)}
+.tile small{display:block;font-weight:400;font-size:13.5px;color:var(--muted)}
+.tile:hover span{text-decoration:underline;text-underline-offset:3px}
+.tile[aria-pressed="true"]{box-shadow:inset 0 -5px 0 var(--rc);background:color-mix(in srgb,var(--rc) 8%,var(--bg))}
+.tile:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.picked{margin:0 0 6px}
+.entry .tick{font-size:34px}
+.rows{border-top:1px solid var(--line);margin-bottom:18px}
+.frow{display:grid;grid-template-columns:70px minmax(0,1.3fr) 90px minmax(0,2.4fr) auto;gap:4px 18px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.4}
+.frow time,.frow p{color:var(--muted)}
+.frow p{margin:0}
+/* providers */
+.panel{background:var(--surface);padding:20px 22px;margin:20px 0 0}
+.panel h3{font-size:23px;font-stretch:82%;margin-bottom:12px}
+.panel dl{margin:0 0 12px}
+.panel dl div{display:grid;grid-template-columns:148px minmax(0,1fr);gap:22px;padding:8px 0}
+.panel dt{font-weight:700}
+.panel dd{margin:0}
+/* history: the timeline is the same line as the region picker */
+.thesis{font-size:29px;line-height:1.3;max-width:34em;margin:0 0 30px}
+.route{list-style:none;margin:0 0 34px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:26px 0}
+.route li{position:relative;border-top:4px solid var(--rc);padding:18px 24px 0 0}
+.route li::before{content:"";position:absolute;top:-12px;left:0;width:20px;height:20px;box-sizing:border-box;border-radius:50%;background:var(--bg);border:4px solid var(--rc)}
+.route h4{margin:0 0 6px;font-size:23px;font-stretch:76%;font-weight:750;font-variant-numeric:tabular-nums}
+.route p{margin:0;font:16px/1.55 var(--serif)}
+.people{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 36px}
+.people b{font-size:18px;font-stretch:86%}
+.people span{font-size:15.5px;line-height:1.5}
+.tales{columns:2 300px;column-gap:36px}
+.tales p{break-inside:avoid;margin:0 0 18px;font:18px/1.55 var(--serif)}
+@media (max-width:959px){.cos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:719px){
+  .ptitle{font-size:36px}
+  .rblock{margin-top:30px}
+  .rh{margin-inline:-16px;padding:14px 16px 16px}
+  .rh h3{font-size:29px}
+  .grp{grid-template-columns:minmax(0,1fr);gap:14px;padding:18px 0 22px}
+  .gh h4{font-size:24px}
+  .ents,.seatrow,.cos,.people{grid-template-columns:minmax(0,1fr)}
+  .ents{gap:22px}
+  .seatrow{gap:24px;margin:18px 0 28px}
+  .blocks{height:34px}
+  .emps{margin-inline:-16px;padding:18px 16px}
+  .clip:not(.open) .xtra{display:none}
+  .frow{grid-template-columns:62px minmax(0,1fr) auto}
+  .frow p{grid-column:2/-1}
+  .frow a{grid-column:2}
+  .panel{margin-inline:-16px;padding:18px 16px}
+  .panel dl div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .thesis{font-size:23px;margin-bottom:22px}
+  .route{grid-template-columns:minmax(0,1fr);gap:0;border-left:4px solid var(--rc);margin-left:8px}
+  .route li{border-top:0;padding:0 0 20px 24px}
+  .route li::before{top:2px;left:-12px}
+  .rest>summary{padding:11px 16px}
+}
 </style>
 
-<header>
-  <div class="wrap">
-    <div class="mast"><div class="brand"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 11 L46 4 L46 15 Z" class="beam"/><path d="M24 11 L2 4 L2 15 Z" class="beam"/><path d="M19 9 L24 4.5 L29 9 Z" class="tw"/><rect x="20" y="9" width="8" height="5" rx="1" class="tw"/><rect x="22.2" y="10.2" width="3.6" height="2.6" rx=".6" class="lamp"/><rect x="18" y="14" width="12" height="2" rx=".6" class="tw"/><path d="M20 16 L28 16 L31 39 L17 39 Z" class="tw"/><rect x="22.8" y="20" width="2.4" height="3.4" rx="1.2" class="win"/><rect x="22.8" y="28" width="2.4" height="3.4" rx="1.2" class="win"/><rect x="4" y="41" width="9" height="3" rx="1.5" style="fill:var(--buf)"/><rect x="14.5" y="41" width="9" height="3" rx="1.5" style="fill:var(--roc)"/><rect x="25" y="41" width="9" height="3" rx="1.5" style="fill:var(--cny)"/><rect x="35.5" y="41" width="9" height="3" rx="1.5" style="fill:var(--alb)"/></svg><h1>Watch<span>Tower</span> <small class="tag">Upstate New York</small></h1></div><span class="asof" id="asof"></span></div>
-    <div class="regions" id="regions" role="group" aria-label="Region"></div>
-    <nav class="tabs" id="tabs" aria-label="Sections"></nav>
-  </div>
+<header class="hd">
+  <div class="wrap mast"><a class="brand" href="#briefing"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 11 L46 4 L46 15 Z" class="beam"/><path d="M24 11 L2 4 L2 15 Z" class="beam"/><path d="M19 9 L24 4.5 L29 9 Z" class="tw"/><rect x="20" y="9" width="8" height="5" rx="1" class="tw"/><rect x="22.2" y="10.2" width="3.6" height="2.6" rx=".6" class="lamp"/><rect x="18" y="14" width="12" height="2" rx=".6" class="tw"/><path d="M20 16 L28 16 L31 39 L17 39 Z" class="tw"/><rect x="22.8" y="20" width="2.4" height="3.4" rx="1.2" class="win"/><rect x="22.8" y="28" width="2.4" height="3.4" rx="1.2" class="win"/><rect x="4" y="41" width="9" height="3" rx="1.5" style="fill:var(--buf)"/><rect x="14.5" y="41" width="9" height="3" rx="1.5" style="fill:var(--roc)"/><rect x="25" y="41" width="9" height="3" rx="1.5" style="fill:var(--cny)"/><rect x="35.5" y="41" width="9" height="3" rx="1.5" style="fill:var(--alb)"/></svg><h1>Watch<span>Tower</span></h1></a><nav class="secs" id="secs" aria-label="Sections"></nav><span class="asof" id="asof"></span></div>
+  <div class="wrap canal" id="regions" role="group" aria-label="Region"></div>
 </header>
+<div id="lead"></div>
 <main class="wrap" id="main"></main>
+<footer class="wrap foot"><a href="#about">Sources and scope</a></footer>
 
 <script>
 /*DATA*/
@@ -156,48 +446,70 @@ const SECFEED = /*SECFEED*/null;
 <script>
 (function(){
 const R = DATA.regions, RK = Object.keys(R);
-// Two tab rows; Sports leads the second row.
-const TAB_ROWS = [[["money","Money in Motion"],["briefing","General Briefings"],["business","Business"],["sec","SEC Filings"],["providers","Service Providers"],["faith","Faith"]],
-                  [["sports","Sports"],["culture","Culture"],["history","History"],["politics","Politics"],["officials","Officials"],["about","Sources"]]];
-const TABS = TAB_ROWS.flat();
+// Five sections; every earlier tab keeps its #link. Sources (#about) is linked from the footer.
+const SECTIONS = [
+  ["Today", [["briefing","General Briefings"]], '<path d="M5 5h14v14H5zM8 9h8M8 12.5h8M8 16h5"/>'],
+  ["Money", [["money","Money in Motion"],["sec","SEC Filings"]], '<path d="M12 4v16M16 7.5C15 6 9 5.700 8.500 8.700S16 11.500 15.700 15 9 18.300 7.800 16"/>'],
+  ["Business", [["business","Business"],["providers","Service Providers"]], '<path d="M5 20V5h9v15M14 10h5v10M3 20h18M8 9h3M8 13h3"/>'],
+  ["Public life", [["politics","Politics"],["officials","Officials"]], '<path d="M4 9l8-5 8 5zM6 9v8M10 9v8M14 9v8M18 9v8M4 20h16"/>'],
+  ["Community", [["sports","Sports"],["culture","Culture"],["faith","Faith"],["history","History"]], '<circle cx="9" cy="8.500" r="3"/><path d="M3.500 19c.500-7 10.500-7 11 0M15.500 6a3 3 0 010 5.500M17.500 14c2 .800 3 2.500 3 5"/>'],
+];
+const TABS = SECTIONS.flatMap(s => s[1]).concat([["about","Sources"]]);
 const LEVELS = ["Federal","Statewide","State Senate","Assembly","County","City","Town","Judiciary"];
 let region = "all";
 try { region = localStorage.getItem("uni-region") || "all"; } catch(e) {}
 if (region !== "all" && !R[region]) region = "all";
-const st = { newsCat: "all", lv: "all", party: "all", q: "", dealT: "all", fk: "all", sk: "all", tk: "all", ff: "all", spl: "all" };
+const st = { limit: 0, sort: "new", allSig: false, newsCat: "all", lv: "all", party: "all", q: "", dealT: "all", fk: "all", sk: "all", tk: "all", ff: "all", spl: "all" };
 
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmtDate = d => { if(d.length===7){ const x=new Date(d+"-15T12:00:00"); return x.toLocaleDateString("en-US",{month:"short",year:"numeric"}); } const x = new Date(d+"T12:00:00"); return x.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}); };
 const inR = arr => region === "all" || (arr||[]).includes(region);
 const rc = k => `var(--${k})`;
-const dots = arr => (arr||[]).map(k => `<span class="dot" style="--c:${rc(k)}">${esc(R[k].short)}</span>`).join("");
-const srcLink = u => u ? `<a class="src" href="${esc(u)}" target="_blank" rel="noopener">Source</a>` : "";
+const host = u => { try { return new URL(u).hostname.replace(/^www\./,""); } catch(e) { return "Source"; } };
+const srcLink = u => u ? `<a class="src" href="${esc(u)}" target="_blank" rel="noopener" aria-label="Source: ${esc(host(u))}">${esc(host(u))}</a>` : "";
+const regs = arr => (arr||[]).length===RK.length ? `<span>All regions</span>` : (arr||[]).map(k => `<span class="rg" style="--c:${rc(k)}">${esc(R[k].short)}</span>`).join("");
+const dayName = d => d.length===7 ? fmtDate(d) : new Date(d+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",...(d.slice(0,4)===DATA.asOf.slice(0,4)?{}:{year:"numeric"})});
+const dayBig = d => d.length===7 ? fmtDate(d) : `<b>${+d.slice(8)}</b>${dayName(d).replace(/ \d+/,"")}`;
+const small = () => matchMedia("(max-width:719px)").matches;
+const pageSize = () => st.limit || (small() ? 12 : 30);
+const loadMore = (n, total) => n < total ? `<button class="load" id="loadmore" data-n="${n}">Show ${Math.min(30,total-n)} more of ${total-n}</button>` : "";
+const moreBtn = s => String(s||"").length > 110 ? `<button class="more" aria-expanded="false">Read more</button>` : "";
 const regionsShown = () => region === "all" ? RK : [region];
 const catName = {gov:"Government",biz:"Business",faith:"Faith",culture:"Culture",lead:"Leadership",gift:"Donation"};
 
-document.getElementById("asof").textContent = "Research as of " + fmtDate(DATA.asOf);
+document.getElementById("asof").textContent = "Updated " + fmtDate(DATA.asOf);
 
 function renderRegions(){
   const el = document.getElementById("regions");
-  const chips = [["all","All upstate","4 regions"]].concat(RK.map(k=>[k,R[k].name,"ZIP " + R[k].zip3]));
-  el.innerHTML = chips.map(([k,n,z]) => `<button class="rchip" id="r-${k}" aria-pressed="${region===k}" style="--rc:${k==='all'?'var(--accent)':rc(k)}" data-r="${k}">${esc(n)}<small>${esc(z)}</small></button>`).join("");
-  el.querySelectorAll("button").forEach(b => b.onclick = () => { region = b.dataset.r; try{localStorage.setItem("uni-region",region)}catch(e){} renderRegions(); render(); });
+  el.classList.toggle("one", region!=="all");
+  el.innerHTML = `<button class="lock all" id="r-all" data-r="all" aria-pressed="${region==="all"}"><span>All</span></button>` +
+    RK.map((k,i)=>`<button class="lock" id="r-${k}" data-r="${k}" aria-pressed="${region===k}" title="${esc(R[k].name)}, ZIP ${esc(R[k].zip3)}" style="--i:${i};--rc:${rc(k)}"><span>${esc(R[k].short)}</span></button>`).join("");
+  el.querySelectorAll("button").forEach(b => b.onclick = () => { region = b.dataset.r; st.limit = 0; try{localStorage.setItem("uni-region",region)}catch(e){} renderRegions(); render(); document.getElementById(b.id).focus({preventScroll:true}); });
 }
 function view(){ const h = location.hash.slice(1); return TABS.some(t=>t[0]===h) ? h : "briefing"; }
 function renderTabs(){
   const v = view();
-  document.getElementById("tabs").innerHTML = TAB_ROWS.map(row => `<div class="tabrow">` + row.map(([k,n]) => `<a class="tab" href="#${k}" ${v===k?'aria-current="page"':''}>${n}</a>`).join("") + `</div>`).join("");
+  document.getElementById("secs").innerHTML = SECTIONS.map(([n,vs,icon]) => `<a href="#${vs[0][0]}" ${vs.some(x=>x[0]===v)?'aria-current="true"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg>${n}</a>`).join("");
+}
+function subNav(){
+  const v = view(), s = SECTIONS.find(x=>x[1].some(y=>y[0]===v));
+  return s && s[1].length>1 ? `<nav class="subs" aria-label="${esc(s[0])}">${s[1].map(([k,n])=>`<a href="#${k}" ${k===v?'aria-current="page"':''}>${n}</a>`).join("")}</nav>` : "";
 }
 
-function newsList(items){
+function newsList(items, paged){
   if(!items.length) return `<p class="empty">No items for this region yet.</p>`;
-  return `<div class="feed">` + items.map(n => `<article class="item"><time datetime="${n.d}">${fmtDate(n.d)}</time><div class="body"><h3>${esc(n.h)}</h3><p>${esc(n.s)}</p><div class="meta"><span class="cat">${n.k?catName[n.k]:catName[n.cat]}</span>${n.k&&n.cat!=="biz"?`<span class="cat">${catName[n.cat]}</span>`:""}${n.amt!=null&&n.k==="gift"?`<span class="kv">${fmtAmt(n.amt)}</span>`:""}${n.via?`<a class="src" href="${n.via}">${esc(n.viaName)}</a>`:""}${dots(n.r)}${srcLink(n.src)}</div></div></article>`).join("") + `</div>`;
+  const shown = paged ? items.slice(0, pageSize()) : items, days = [];
+  shown.forEach(n => { const l = days[days.length-1]; if(l && l[0].d===n.d) l.push(n); else days.push([n]); });
+  return days.map(g => `<div class="day"><h3><time datetime="${g[0].d}">${dayBig(g[0].d)}</time></h3><div>` + g.map(n => `<article class="story2 clip"><h4>${esc(n.h)}</h4><p class="sum">${esc(n.s)}</p>${moreBtn(n.s)}<div class="facts">${regs(n.r)}<span>${n.tag||(n.k?catName[n.k]:catName[n.cat])}</span>${!n.tag&&n.k&&n.cat!=="biz"?`<span>${catName[n.cat]}</span>`:""}${n.amt!=null&&n.k==="gift"?`<span>${fmtAmt(n.amt)}</span>`:""}${n.via?`<a class="src" href="${n.via}">${esc(n.viaName)}</a>`:""}${srcLink(n.src)}</div></article>`).join("") + `</div></div>`).join("") + (paged ? loadMore(shown.length, items.length) : "");
 }
 function filterBtns(group, opts, cur){
   return `<div class="filters" role="group">` + opts.map(([k,n]) => `<button class="fbtn" id="f-${group}-${k.replace(/\W/g,'')}" data-g="${group}" data-v="${esc(k)}" aria-pressed="${cur===k}">${esc(n)}</button>`).join("") + `</div>`;
 }
 function bindFilters(){
-  document.querySelectorAll(".fbtn,.tile").forEach(b => b.onclick = () => { st[b.dataset.g] = (b.classList.contains("tile") && st[b.dataset.g]===b.dataset.v) ? "all" : b.dataset.v; render(); });
+  document.querySelectorAll(".fbtn,.tile,.kind").forEach(b => b.onclick = () => { st.limit = 0; st[b.dataset.g] = (b.classList.contains("tile") && st[b.dataset.g]===b.dataset.v) ? "all" : b.dataset.v; render(); });
+  document.querySelectorAll(".more").forEach(b => b.onclick = () => { const o = b.closest(".clip").classList.toggle("open"); b.setAttribute("aria-expanded", o); b.textContent = o ? "Show less" : "Read more"; });
+  const l = document.getElementById("loadmore"); if(l) l.onclick = () => { st.limit = +l.dataset.n + 30; render(); };
+  const a = document.getElementById("allsig"); if(a) a.onclick = () => { st.allSig = true; render(); };
 }
 function scopeLabel(){ return region==="all" ? "all four regions" : R[region].name; }
 
@@ -213,72 +525,110 @@ function briefItems(){
     h:f.h, s:f.s+(f.tk?" ("+f.tk+" "+(f.form||"")+")":""), src:f.src, via:"#sec", viaName:"SEC Filings →"}));
   return news.concat(gifts, people);
 }
+// Lead story: the largest disclosed sale or gift in the last LEAD_DAYS days where the thing bought or funded is in the four regions
+// (loc:"in" in data.js). Untagged deals and asking prices never lead. If no amount is disclosed, the newest local one leads.
+const LEAD_DAYS = 14;
+function since(days){ const t = new Date(DATA.asOf+"T12:00:00Z"); t.setUTCDate(t.getUTCDate()-days); return t.toISOString().slice(0,10); }
+function topLocal(k, skip){
+  const a = DATA.deals.filter(x => x.loc==="in" && !x.listing && x!==skip && x.d>=since(LEAD_DAYS) && x.d<=DATA.asOf && (k==="all" || x.r.includes(k)));
+  return a.sort((x,y)=>(y.amt||0)-(x.amt||0) || y.d.localeCompare(x.d))[0];
+}
+function topProject(k){ return DATA.deals.filter(x => x.t==="cap" && x.amt && x.d>=since(LEAD_DAYS) && x.d<=DATA.asOf && x.r.includes(k)).sort((x,y)=>y.amt-x.amt)[0]; }
+// Night scene behind the lead: ridge line, tower, lamp and beam. Decorative only.
+function scene(){
+  const m = small(), box = m ? "0 0 390 360" : "0 0 1366 360";
+  const x = m ? 338 : 1110, y = m ? 268 : 96, k = m ? .5 : 1.32;
+  return `<svg class="scene hills" viewBox="${box}" preserveAspectRatio="none" aria-hidden="true"><path class="ridge1" d="${m?"M0 330 C90 300 150 318 220 306 S340 286 390 300 V360 H0Z":"M0 318 C190 268 330 312 520 292 S820 236 1000 268 1230 296 1366 252 V360 H0Z"}"/><path class="ridge2" d="${m?"M0 350 C120 336 230 344 300 334 S370 330 390 332 V360 H0Z":"M0 346 C260 322 480 340 760 326 S1040 296 1150 298 1290 314 1366 318 V360 H0Z"}"/></svg><svg class="scene tower" viewBox="${box}" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="ray" x1="1" x2="0"><stop offset="0" stop-color="#ffdf8a" stop-opacity=".62"/><stop offset=".45" stop-color="#ffdf8a" stop-opacity=".17"/><stop offset="1" stop-color="#ffdf8a" stop-opacity="0"/></linearGradient><linearGradient id="ray2"><stop offset="0" stop-color="#ffdf8a" stop-opacity=".5"/><stop offset="1" stop-color="#ffdf8a" stop-opacity="0"/></linearGradient></defs>
+  <g class="ray"><path d="M${x} ${y} L${m?0:180} ${y-(m?70:120)} V${y+(m?22:70)}Z" fill="url(#ray)"/><path d="M${x} ${y} L${x+300} ${y-54} V${y+34}Z" fill="url(#ray2)"/></g>
+  <g transform="translate(${x} ${y}) scale(${k})"><path d="M-15 -13 L0 -27 L15 -13Z" fill="#f4f7f6"/><rect x="-10" y="-13" width="20" height="24" fill="#ffdf8a"/><path d="M-10 -13V11M-3.500 -13V11M3.500 -13V11M10 -13V11" stroke="#0a3134" stroke-width="1.500"/><rect x="-18" y="11" width="36" height="5" fill="#f4f7f6"/><path d="M-12 16H12L20 158H-20Z" fill="#f4f7f6"/><path d="M-13.700 46H13.700L15.500 78H-15.500ZM-17.300 110H17.300L19.100 142H-19.100Z" fill="#b9472a"/><rect x="-3" y="26" width="6" height="11" rx="3" fill="#0a3134"/><rect x="-3" y="88" width="6" height="11" rx="3" fill="#0a3134"/></g></svg>`;
+}
+function vLead(){
+  const x = topLocal(region); if(!x) return "";
+  const w = x.who, kind = x.t==="phil" ? "gift" : "sale";
+  return `<section class="leadband${region==="all"?" flow":""}" style="--rc:${rc(region==="all"?x.r[0]:region)}" aria-label="Lead story">${scene()}<div class="wrap"><h2>${esc(x.h)}</h2>${w?`<p>${esc(w.l)}: ${esc(w.t)}</p>`:""}
+  <p class="why">${x.amt!=null?`Largest disclosed local sale or gift of the past ${LEAD_DAYS} days`:`Newest local ${kind}; no amounts were disclosed in the past ${LEAD_DAYS} days`}. ${esc(R[x.r[0]].short)}, ${dayName(x.d)}. ${srcLink(x.src)}</p></div></section>`;
+}
+function vReach(){
+  if(region!=="all") return "";
+  const lead = topLocal("all"), link = x => x.src ? `<a href="${esc(x.src)}" target="_blank" rel="noopener">${esc(x.h)}</a>` : esc(x.h);
+  return `<section class="reach" aria-label="Top local items by region">${RK.map((k,i)=>{
+    const d = topLocal(k, lead), p = topProject(k);
+    const n = DATA.news.filter(y=>y.cat!=="gov" && y.loc!=="out" && y.r.includes(k)).sort((a,b)=>b.d.localeCompare(a.d))[0];
+    return `<div class="stretch" style="--i:${i};--rc:${rc(k)}"><div><h3>${esc(R[k].short)}</h3><dl>
+    ${d?`<dt>${lead&&lead.r.includes(k)?"Next largest":"Largest"} sale or gift</dt><dd>${d.amt!=null?`<b>${fmtAmt(d.amt)}</b>`:""}${link(d)}</dd>`:""}
+    ${p?`<dt>Largest project</dt><dd><b>${fmtAmt(p.amt)}</b>${link(p)}</dd>`:""}
+    ${n?`<dt>Latest headline</dt><dd>${link(n)}</dd>`:""}</dl></div></div>`; }).join("")}</section>`;
+}
 function vBriefing(){
   const f = st.newsCat;
-  const all = briefItems();
-  const items = all.filter(n => f==="all" || (f==="lead"||f==="gift" ? n.k===f : n.cat===f && !(f==="biz" && n.k==="gift"))).sort((a,b)=>b.d.localeCompare(a.d));
-  const cnt = k => all.filter(n=>n.k===k).length;
+  const items = briefItems().filter(n => f==="all" || (f==="lead"||f==="gift" ? n.k===f : n.cat===f && !(f==="biz" && n.k==="gift"))).sort((a,b)=>b.d.localeCompare(a.d));
   const gov = DATA.news.filter(n => n.cat==="gov" && !n.k && inR(n.r)).sort((a,b)=>b.d.localeCompare(a.d));
-  return `<section><div class="sechead"><div><span class="eyebrow">Briefing · ${esc(scopeLabel())}</span><h2>Business, donations & leadership</h2></div></div>
-  <p class="lede">Company news, major gifts (${cnt("gift")} in the last ${BRIEF_DAYS} days) and leadership changes (${cnt("lead")}) at companies, nonprofits, schools and cultural institutions, plus faith and culture news. Newest first; every item links to its source.</p>
+  return `${vReach()}<div class="desk"><section><h2>${region==="all"?"Latest across Upstate":"Latest from "+esc(R[region].name)}</h2>
   ${filterBtns("newsCat",[["all","All"],["biz","Business"],["gift","Donations"],["lead","Leadership"],["faith","Faith"],["culture","Culture"]],f)}
-  ${newsList(items)}</section>
-  ${vPublic()}
-  <section><div class="sechead"><div><span class="eyebrow">In brief</span><h3>Government & politics</h3></div><a href="#politics">All political news →</a></div>
-  ${newsList(gov.slice(0,5))}</section>`;
+  ${newsList(items, true)}</section>
+  <aside class="side">${vPublic()}
+  <section><h2>Government</h2>${gov.slice(0,5).map(sideItem).join("")||`<p class="empty">No items for this region yet.</p>`}<p class="fine"><a href="#politics">All political news</a></p></section></aside></div>`;
 }
-
-function card(o){
-  const p = o.p || "";
-  const pl = p==="D"?"Dem":p==="R"?"Rep":p==="?"?"Pending":"";
-  return `<div class="card"><div class="top"><h3>${esc(o.n)}</h3>${pl?`<span class="party ${p}">${pl}</span>`:""}</div>
-  <div class="office">${esc(o.o)}</div>
-  ${o.res?`<div class="res">${esc(o.res)}</div>`:""}
-  ${o.note?`<p class="note">${esc(o.note)}</p>`:""}
-  <div class="meta">${o.since?`<span class="kv">In office since ${esc(o.since)}</span>`:""}${dots(o.r)}${srcLink(o.src)}</div></div>`;
+function sideItem(x){ return `<details><summary>${esc(x.h)}<small>${dayName(x.d)}${x.t&&SK[x.t]?", "+esc(SK[x.t]):""}</small></summary><p>${esc(x.s)}</p><div class="facts">${regs(x.r)}${srcLink(x.src)}</div></details>`; }
+// Shared page parts. Every section uses the same grid: a left column (date, amount or category) and open entries beside it.
+const webLink = u => u ? `<a class="web" href="${esc(u)}" target="_blank" rel="noopener">Website</a>` : "";
+const moreIf = c => c ? `<button class="more" aria-expanded="false">Read more</button>` : "";
+const pageHead = (t, lede) => `<h2 class="ptitle">${esc(t)}</h2>${lede?`<p class="lede">${esc(lede)}</p>`:""}`;
+const regionBlock = (k, sub, body) => `<section class="rblock" style="--rc:${rc(k)}"><div class="rh"><h3>${esc(R[k].name)}</h3>${sub?`<p>${esc(sub)}</p>`:""}</div>${body}</section>`;
+const group = (t, body, note) => `<div class="grp"><div class="gh"><h4>${esc(t)}</h4>${note?`<p>${esc(note)}</p>`:""}</div><div class="gb">${body}</div></div>`;
+const entries = arr => `<div class="ents">${arr.join("")}</div>`;
+const relLine = (label, x) => `<p class="rel"><b>${label}: ${esc(x.n)}.</b> ${esc(x.note)} ${webLink(x.web)} ${srcLink(x.src)}</p>`;
+function entry(o){
+  const x = o.extra || "";
+  return `<article class="ent clip"><h5>${esc(o.n)}</h5>${o.lead?`<p class="by">${esc(o.lead)}</p>`:""}${o.size||""}${o.t?`<p class="sum">${esc(o.t)}</p>`:""}${x?`<div class="xtra">${x}</div>`:""}${moreIf(x || String(o.t||"").length>110)}<div class="facts">${o.facts||""}</div></article>`;
 }
+const siteFacts = f => `${f.web?webLink(f.web):""}${f.webNote?`<span>${esc(f.webNote)}</span>`:""}${srcLink(f.src)}${srcLink(f.src2)}`;
+// A few stories up front, the rest one tap away.
+const newsShort = (items, n) => newsList(items.slice(0,n)) + (items.length>n ? `<details class="rest"><summary>${items.length-n} earlier ${items.length-n===1?"story":"stories"}</summary>${newsList(items.slice(n))}</details>` : "");
 
+const PARTY = {D:"Democrat",R:"Republican","?":"Pending"};
+const official = o => `<article class="ent"><h5>${esc(o.n)}</h5><p class="by">${esc(o.o)}${PARTY[o.p]?` <span class="pty p${o.p==="?"?"U":o.p}">${PARTY[o.p]}</span>`:""}</p>
+  ${o.res?`<p class="res">${esc(o.res)}</p>`:""}${o.note?`<p class="sum">${esc(o.note)}</p>`:""}<div class="facts">${regs(o.r)}${o.since?`<span>In office since ${esc(o.since)}</span>`:""}${srcLink(o.src)}</div></article>`;
+function seats(label, arr){
+  const by = p => arr.filter(o=>o.p===p), n = by("?").length;
+  return `<div class="seats"><h3>${label}</h3><div class="blocks" aria-hidden="true">${["D","?","R"].map(p=>by(p).map(o=>`<i class="p${p==="?"?"U":p}" title="${esc(o.n)}, ${esc(o.o)}"></i>`).join("")).join("")}</div><p><b>${by("D").length}</b> Democratic <b>${by("R").length}</b> Republican${n?` <b>${n}</b> uncalled`:""}</p></div>`;
+}
 function vPolitics(){
   const offs = DATA.officials.filter(o => inR(o.r));
   const fed = offs.filter(o=>o.lv==="Federal" && o.o.startsWith("U.S. House"));
   const sen = offs.filter(o=>o.lv==="State Senate");
-  const cnt = (arr,p)=>arr.filter(o=>o.p===p).length;
   const news = DATA.news.filter(n=>n.cat==="gov" && inR(n.r)).sort((a,b)=>b.d.localeCompare(a.d));
-  const fresh = DATA.officials.filter(o => inR(o.r) && /\(elect\)|Too close|leads|Flipped|flip/i.test((o.o||"")+" "+(o.res||"")));
+  const fresh = offs.filter(o => /\(elect\)|Too close|leads|Flipped|flip/i.test((o.o||"")+" "+(o.res||"")));
   const donors = DATA.donors.filter(d=>inR(d.r));
-  return `<section><span class="eyebrow">Politics · ${esc(scopeLabel())}</span><h2>Who holds power</h2>
-  <p class="lede">House seats touching ${region==="all"?"upstate":"this region"}: ${cnt(fed,"D")} Democratic, ${cnt(fed,"R")} Republican. State Senate seats tracked: ${cnt(sen,"D")} D, ${cnt(sen,"R")} R${cnt(sen,"?")?`, ${cnt(sen,"?")} uncalled`:""}. Statewide, Democrats regained a two-thirds Senate supermajority on Nov 3.</p>
-  <div class="sechead"><h3>Members of Congress</h3><a href="#officials">Full officials directory →</a></div>
-  <div class="cards">${fed.map(card).join("")}</div></section>
-  <section><div class="sechead"><div><span class="eyebrow">After Nov 3, 2026</span><h3>Seats changing hands or still open</h3></div><a href="#officials">All officials →</a></div>
-  ${fresh.length? `<div class="cards">${fresh.map(card).join("")}</div>` : `<p class="empty">No changes recorded for this region.</p>`}</section>
-  <section><h3 style="margin-bottom:8px">Government & political news</h3>${newsList(news)}</section>
-  <section><div class="sechead"><div><span class="eyebrow">Money & influence</span><h3>Politically active donors</h3></div></div>
-  <p class="lede">A starting set from public reporting. Filings on the NYS Board of Elections and FEC sites are the next layer.</p>
-  ${donors.length?`<div class="entries">${donors.map(d=>`<div class="card"><div class="top"><h3>${esc(d.n)}</h3></div><div class="lead">${esc(d.lean)}</div><p class="note">${esc(d.t)}</p><div class="meta">${dots(d.r)}${srcLink(d.src)}</div></div>`).join("")}</div>`:`<p class="empty">None recorded for this region yet.</p>`}</section>`;
+  return `${pageHead("Politics", "Statewide, Democrats regained a two-thirds Senate supermajority on Nov 3.")}
+  <div class="seatrow">${seats(region==="all"?"U.S. House seats touching Upstate":"U.S. House seats touching this region", fed)}${seats("State Senate seats tracked", sen)}</div>
+  <div class="desk"><section><h2>Government and political news</h2>${newsList(news, true)}</section>
+  <aside class="side"><section><h2>Active donors</h2><p class="fine">A starting set from public reporting.</p>${donors.map(d=>`<details><summary>${esc(d.n)}<small>${esc(d.lean)}</small></summary><p>${esc(d.t)}</p><div class="facts">${regs(d.r)}${srcLink(d.src)}</div></details>`).join("")||`<p class="empty">None recorded for this region yet.</p>`}</section></aside></div>
+  <section class="full">${group("Congress", entries(fed.map(official)))}
+  ${group("Changing hands or still open", fresh.length?entries(fresh.map(official)):`<p class="empty">No changes recorded for this region.</p>`, "After Nov 3, 2026")}
+  <p><a href="#officials">Full officials directory</a></p></section>`;
 }
 
 function vOfficials(){
   const q = st.q.trim().toLowerCase();
   const list = DATA.officials.filter(o => inR(o.r) && (st.lv==="all"||o.lv===st.lv) && (st.party==="all"||o.p===st.party) && (!q || (o.n+" "+o.o+" "+(o.note||"")+" "+(o.res||"")).toLowerCase().includes(q)));
   const groups = LEVELS.map(l=>[l,list.filter(o=>o.lv===l)]).filter(g=>g[1].length);
-  return `<section><span class="eyebrow">Directory · ${esc(scopeLabel())}</span><h2>Officials</h2>
-  <p class="lede">Congress, statewide offices, state legislators, county and city executives, town supervisors and judges, with party, time in seat and 2026 results.</p>
+  return `${pageHead("Officials", "Congress, statewide offices, state legislators, county and city executives, town supervisors and judges, with party, time in seat and 2026 results.")}
   <input class="search" id="q" type="search" placeholder="Search name, office or district" value="${esc(st.q)}" aria-label="Search officials">
   ${filterBtns("lv",[["all","All levels"]].concat(LEVELS.map(l=>[l,l])),st.lv)}
   ${filterBtns("party",[["all","Any party"],["D","Democrat"],["R","Republican"],["?","Pending"]],st.party)}
-  ${groups.length? groups.map(([l,arr])=>`<div class="group"><h3>${l}<span class="count">${arr.length}</span></h3><div class="cards">${arr.map(card).join("")}</div></div>`).join("") : `<p class="empty">No officials match these filters.</p>`}
-  </section>`;
+  ${groups.map(([l,arr])=>group(l, entries(arr.map(official)), arr.length+(arr.length===1?" person":" people"))).join("") || `<p class="empty">No officials match these filters.</p>`}`;
 }
 
 const FK = {results:"Results",deal:"Deals",people:"People",capital:"Capital",gov:"Proxy & governance"};
 const SK = {warn:"WARN notices",ida:"IDA incentives",honor:"Honors & lists"};
 function vPublic(){
   const sg = (DATA.signals||[]).filter(x=>inR(x.r) && (st.sk==="all"||x.t===st.sk)).sort((a,b)=>b.d.localeCompare(a.d));
-  return `<section><div class="sechead"><div><span class="eyebrow">Ahead of the news</span><h2>Early signals</h2></div></div>
-  <p class="lede">State WARN notices (layoffs and closures, filed 90 days ahead), IDA incentive approvals (projects before groundbreaking), and the major honors lists.</p>
-  ${filterBtns("sk",[["all","All signals"]].concat(Object.entries(SK)),st.sk)}
-  ${sg.length?`<div class="feed">${sg.map(x=>`<article class="item"><time datetime="${x.d}">${fmtDate(x.d)}</time><div class="body"><h3>${esc(x.h)}</h3><p>${esc(x.s)}</p><div class="meta"><span class="cat">${esc(SK[x.t]||x.t)}</span>${dots(x.r)}${srcLink(x.src)}</div></div></article>`).join("")}</div>`:`<p class="empty">No signals recorded for this region yet.</p>`}</section>`;
+  const shown = st.allSig ? sg : sg.slice(0,6);
+  return `<section><h2>Early signals</h2><p class="fine">Layoff notices, incentive approvals and honors, often ahead of the news.</p>
+  ${filterBtns("sk",[["all","All"],["warn","Layoffs"],["ida","Incentives"],["honor","Honors"]],st.sk)}
+  ${shown.map(sideItem).join("")||`<p class="empty">No signals recorded for this region yet.</p>`}
+  ${shown.length<sg.length?`<button class="load" id="allsig">Show all ${sg.length}</button>`:""}</section>`;
 }
 const FF = {"8-K":"8-K current reports",periodic:"10-Q & 10-K",proxy:"Proxy statements"};
 const ffOf = f => f==="8-K"||f==="8-K/A" ? "8-K" : /^10-[QK]/.test(f) ? "periodic" : /14A/.test(f) ? "proxy" : "other";
@@ -286,142 +636,131 @@ function vSec(){
   const cos = (DATA.pubcos||[]).filter(c=>inR(c.r));
   const tkR = Object.fromEntries((DATA.pubcos||[]).map(c=>[c.tk,c.r]));
   const tkName = Object.fromEntries((DATA.pubcos||[]).map(c=>[c.tk,c.n]));
+  const coName = t => tkName[t] || ((SECFEED&&SECFEED.companies[t])||{}).name || t;
   const feed = (SECFEED&&SECFEED.filings||[]).filter(f=>inR(tkR[f.tk]||[(SECFEED.companies[f.tk]||{}).region]));
+  if(st.tk!=="all" && !cos.some(c=>c.tk===st.tk)) st.tk = "all";
   const okTk = t => st.tk==="all" || t===st.tk;
   const fl = (DATA.filings||[]).filter(f=>inR(f.r) && okTk(f.tk) && (st.fk==="all"||f.k===st.fk)).sort((a,b)=>b.d.localeCompare(a.d));
   const fd = feed.filter(f=>okTk(f.tk) && (st.ff==="all"||ffOf(f.form)===st.ff)).sort((a,b)=>b.d.localeCompare(a.d));
   const last = t => feed.filter(f=>f.tk===t).map(f=>f.d).sort().pop();
   const cnt = t => feed.filter(f=>f.tk===t).length;
-  const pick = st.tk!=="all" ? `<p class="fine" style="margin-top:0">Showing ${esc(tkName[st.tk]||st.tk)} only · <button class="fbtn" data-g="tk" data-v="all">Show all companies</button></p>` : "";
-  return `<section><div class="sechead"><div><span class="eyebrow">Public companies · ${esc(scopeLabel())}</span><h2>SEC Filings</h2></div>${SECFEED?`<span class="asof">EDGAR feed updated ${esc(fmtDate(SECFEED.updated))}</span>`:""}</div>
-  <p class="lede">Public companies headquartered in the four regions: the material filings written up in plain English, then every filing from the last 120 days straight from SEC EDGAR. Pick a company to narrow both lists.</p>
-  ${cos.length?`<div class="cards">${cos.map(c=>`<button class="tile" data-g="tk" data-v="${esc(c.tk)}" aria-pressed="${st.tk===c.tk}"><span class="eyebrow">${esc(c.tk)} · ${esc(c.ex)}</span><span style="font-weight:600">${esc(c.n)}</span><span class="tsum">${esc(c.hq)} · ${esc(c.ind)}</span><span class="tsum">${cnt(c.tk)} filings${last(c.tk)?` · latest ${esc(fmtDate(last(c.tk)))}`:""}</span></button>`).join("")}</div>`:`<p class="empty">No public companies tracked for this region.</p>`}</section>
-  <section><div class="sechead"><div><span class="eyebrow">Written up</span><h2>Material filings</h2></div></div>
-  ${pick}
+  const pick = st.tk!=="all" ? `<p class="picked">Showing ${esc(coName(st.tk))} only. <button class="fbtn" data-g="tk" data-v="all">Show all companies</button></p>` : "";
+  const filing = f => `<article class="entry clip" style="--rc:${rc((f.r||["buf"])[0])}"><div class="sumamt tick">${esc(f.tk)}<small><time datetime="${f.d}">${dayName(f.d)}</time></small></div><div><h3>${esc(f.h)}</h3><p class="sum">${esc(f.s)}</p>${moreBtn(f.s)}<div class="facts">${regs(f.r)}<span>${esc(coName(f.tk))}</span><span>${esc(f.form)}</span><span>${esc(FK[f.k]||f.k)}</span>${srcLink(f.src)}</div></div></article>`;
+  const shown = fd.slice(0, pageSize());
+  return `${pageHead("SEC Filings", "Public companies headquartered in the four regions. Pick a company to narrow both lists below.")}
+  ${cos.length?`<div class="cos">${cos.map(c=>`<button class="tile" id="co-${esc(c.tk).replace(/\W/g,"")}" data-g="tk" data-v="${esc(c.tk)}" aria-pressed="${st.tk===c.tk}" style="--rc:${rc(c.r[0])}"><b>${esc(c.tk)}</b><span>${esc(c.n)}<small>${esc(c.hq)}, ${esc(c.ind)}</small><small>${cnt(c.tk)} filings${last(c.tk)?`, latest ${esc(dayName(last(c.tk)))}`:""}</small></span></button>`).join("")}</div>`:`<p class="empty">No public companies tracked for this region.</p>`}
+  <section class="full"><h2>Material filings in plain English</h2>${pick}
   ${filterBtns("fk",[["all","All kinds"]].concat(Object.entries(FK)),st.fk)}
-  ${fl.length?`<div class="feed">${fl.map(f=>`<article class="item"><time datetime="${f.d}">${fmtDate(f.d)}</time><div class="body"><h3>${esc(f.h)}</h3><p>${esc(f.s)}</p><div class="meta"><span class="cat">${esc(f.form)}</span><span class="cat">${esc(FK[f.k]||f.k)}</span><span class="kv">${esc(f.tk)}${tkName[f.tk]?" · "+esc(tkName[f.tk]):""}</span>${dots(f.r)}${srcLink(f.src)}</div></div></article>`).join("")}</div>`:`<p class="empty">No written-up filings match.</p>`}</section>
-  <section><div class="sechead"><div><span class="eyebrow">Straight from EDGAR</span><h2>All recent filings</h2></div><span class="kv">${fd.length} shown</span></div>
-  <p class="lede">Every 8-K, 10-Q, 10-K and proxy filed since ${SECFEED?esc(fmtDate(SECFEED.since)):"the last check"}, refreshed each weekday evening. 8-K item codes show what the report covers.</p>
-  ${pick}
+  ${fl.length?`<div class="ledger">${fl.slice(0,8).map(filing).join("")}</div>${fl.length>8?`<details class="rest"><summary>${fl.length-8} earlier filings</summary><div class="ledger">${fl.slice(8).map(filing).join("")}</div></details>`:""}`:`<p class="empty">No written-up filings match.</p>`}</section>
+  <section class="full"><h2>Every recent filing</h2><p class="lede">All 8-K, 10-Q, 10-K and proxy filings since ${SECFEED?esc(fmtDate(SECFEED.since)):"the last check"}, straight from SEC EDGAR${SECFEED?`, updated ${esc(dayName(SECFEED.updated))}`:""}.</p>${pick}
   ${filterBtns("ff",[["all","All forms"]].concat(Object.entries(FF)),st.ff)}
-  ${fd.length?`<div class="feed">${fd.map(f=>`<article class="item"><time datetime="${f.d}">${fmtDate(f.d)}</time><div class="body"><h3>${esc(tkName[f.tk]||(SECFEED.companies[f.tk]||{}).name||f.tk)} · ${esc(f.form)}</h3>${f.items&&f.items.length?`<p>${f.items.map(esc).join(" · ")}</p>`:""}<div class="meta"><span class="kv">${esc(f.tk)}</span>${dots(tkR[f.tk]||[])}<a class="src" href="${esc(f.url)}" target="_blank" rel="noopener">View on sec.gov ↗</a></div></div></article>`).join("")}</div>`:`<p class="empty">No EDGAR filings match.</p>`}</section>`;
+  ${shown.length?`<div class="rows">${shown.map(f=>`<div class="frow"><time datetime="${f.d}">${dayName(f.d)}</time><b>${esc(coName(f.tk))}</b><span>${esc(f.form)}</span><p>${(f.items||[]).map(esc).join("; ")}</p><a class="src" href="${esc(f.url)}" target="_blank" rel="noopener">sec.gov</a></div>`).join("")}</div>${loadMore(shown.length, fd.length)}`:`<p class="empty">No EDGAR filings match.</p>`}</section>`;
 }
 function vBusiness(){
-  return regionsShown().map(k=>{
-    const b = DATA.business[k]; const max = Math.max(...b.employers.map(e=>e[1]||0));
+  return pageHead("Business", "The regional economies: who employs people, who runs the key institutions, and what changed lately.") + regionsShown().map(k=>{
+    const b = DATA.business[k], max = Math.max(...b.employers.map(e=>e[1]||0));
     const news = DATA.news.filter(n=>n.cat==="biz" && n.r.includes(k)).sort((a,b)=>b.d.localeCompare(a.d));
-    return `<div class="regionblock" style="--rc:${rc(k)}"><div class="rtitle"><span class="eyebrow">Business</span></div><h2>${esc(R[k].name)}</h2>
-    <div class="split"><div style="min-width:0"><p class="lede" style="margin-bottom:0">${esc(b.summary)}</p><ul class="tags">${b.industries.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>
-    <h3 style="margin:18px 0 6px">Recent business news</h3>${newsList(news)}<p class="fine"><a href="#money">Deals, gifts and property trades in Money in Motion →</a></p></div>
-    <div style="min-width:0"><h3 style="margin-bottom:8px">Largest employers</h3>
-    ${max? `<div class="bars">${b.employers.map(e=>`<div class="bar"><span class="lbl">${esc(e[0])}<small>${esc(e[2])}</small></span><span class="num">${e[1]?e[1].toLocaleString():"–"}</span><div class="track"><div class="fill" style="width:${(e[1]||0)/max*100}%"></div></div></div>`).join("")}</div>`
-    : `<ul class="plain">${b.employers.map(e=>`<li>${esc(e[0])} <span class="fine">· ${esc(e[2])}</span></li>`).join("")}</ul>`}
-    <p class="fine">${esc(b.empNote)} ${srcLink(b.empSrc)}</p></div></div>
-    ${b.who&&b.who.length?`<h3 style="margin:18px 0 8px">Who to know</h3><div class="entries">${b.who.map(w=>`<div class="card"><h3>${esc(w.n)}</h3><div class="lead">${esc(w.lead)}</div><p class="note">${esc(w.role)}</p><div class="meta">${w.web?`<a class="web" href="${esc(w.web)}" target="_blank" rel="noopener">Website ↗</a>`:""}${srcLink(w.src)}</div></div>`).join("")}</div>`:""}
-    ${b.data&&b.data.length?`<h3 style="margin:18px 0 6px">Public data & records</h3><ul class="plain">${b.data.map(d=>`<li><a href="${esc(d[1])}" target="_blank" rel="noopener">${esc(d[0])} ↗</a></li>`).join("")}</ul><p class="fine">Statewide sources (IDA deals, campaign finance, corporations, local budgets) are on the <a href="#about">Sources</a> tab.</p>`:""}</div>`;
+    return regionBlock(k, b.summary, `<p class="inds"><b>Main industries:</b> ${b.industries.map(esc).join(", ")}</p>
+    <div class="desk"><div><h4 class="sub">Recent business news</h4>${newsShort(news,4)}<p class="fine"><a href="#money">Deals, gifts and property sales are in Money in Motion</a></p></div>
+    <aside class="emps"><h4>Largest employers</h4>
+    ${b.employers.map(e=>`<div class="emp"><span>${esc(e[0])}<small>${esc(e[2])}</small></span>${e[1]?`<b>${e[1].toLocaleString()}</b>`:""}${max?`<i style="width:${(e[1]||0)/max*100}%"></i>`:""}</div>`).join("")}
+    <p class="fine">${esc(b.empNote)} ${srcLink(b.empSrc)}</p></aside></div>
+    ${(b.who||[]).length?group("Who to know", entries(b.who.map(w=>entry({n:w.n,lead:w.lead,t:w.role,facts:siteFacts(w)})))):""}
+    ${(b.data||[]).length?group("Public data and records", `<ul class="links">${b.data.map(d=>`<li><a href="${esc(d[1])}" target="_blank" rel="noopener">${esc(d[0])}</a></li>`).join("")}</ul><p class="fine">Statewide sources are on the <a href="#about">Sources</a> page.</p>`):""}`);
   }).join("");
 }
 
 const DT = {ma:["M&A","Acquisitions and sales of companies"],cap:["Capital & expansion","Plants, fabs and big investments"],phil:["Philanthropy","Major gifts and grants"],cre:["Real estate","Commercial property trades"]};
 const fmtAmt = m => m==null ? "Undisclosed" : m>=1000 ? "$"+(m/1000).toLocaleString(undefined,{maximumFractionDigits:2})+"B" : m>=1 ? "$"+m.toLocaleString(undefined,{maximumFractionDigits:2})+"M" : "$"+Math.round(m*1000)+"K";
 const WHO_DEFAULT = {ma:"Sellers",cre:"Seller",phil:"Donors",cap:"Funding"};
-const whoLine = x => { const w = x.who || {l:WHO_DEFAULT[x.t], t:"Not yet identified."}; const muted = /^(Not named|Not yet|Anonymous)/.test(w.t); return `<div class="who${muted?' na':''}"><span class="wl">${esc(w.l)}</span><span>${esc(w.t)}${w.src?` <a class="src" href="${esc(w.src)}" target="_blank" rel="noopener">Source</a>`:""}</span></div>`; };
+const whoLine = x => { const w = x.who || {l:WHO_DEFAULT[x.t], t:"Not yet identified."}; const muted = /^(Not named|Not yet|Anonymous)/.test(w.t); return `<p class="who${muted?' na':''}"><span class="wl">${esc(w.l)}:</span> ${esc(w.t)} ${srcLink(w.src)}</p>`; };
 function vMoney(){
   const all = DATA.deals.filter(x=>inR(x.r));
-  const list = all.filter(x=>st.dealT==="all"||x.t===st.dealT).sort((a,b)=>b.d.localeCompare(a.d));
-  const tiles = Object.keys(DT).map(k=>{ const a=all.filter(x=>x.t===k&&!x.listing); const sum=a.reduce((t,x)=>t+(x.amt||0),0);
-    return `<button class="tile" id="t-${k}" data-g="dealT" data-v="${k}" aria-pressed="${st.dealT===k}"><span class="eyebrow">${DT[k][0]}</span><b>${a.length}</b><span class="tsum">${sum?fmtAmt(sum)+" disclosed":"Terms undisclosed"}</span></button>`; }).join("");
-  const byR = region==="all" ? `<div class="rsplit">${RK.map(k=>{const n=all.filter(x=>x.r.includes(k)).length; return `<span class="dot" style="--c:${rc(k)}">${esc(R[k].short)} · ${n}</span>`}).join("")}</div>` : "";
-  return `<section><div class="eyebrow" style="margin-bottom:10px">Money in Motion · ${esc(scopeLabel())} · 2026</div>
-  <div class="tiles">${tiles}</div>${byR}
-  ${filterBtns("dealT",[["all","All deals"]].concat(Object.keys(DT).map(k=>[k,DT[k][0]])),st.dealT)}
-  ${list.length?`<div class="feed">${list.map(x=>`<article class="item deal"><time datetime="${x.d}">${fmtDate(x.d)}</time><div class="body"><div class="dtop"><h3>${esc(x.h)}</h3><span class="amt${x.amt==null?' na':''}">${fmtAmt(x.amt)}${x.listing?' ask':''}</span></div><div class="parties">${esc(x.p)}</div>${whoLine(x)}${(x.bg||[]).map(b=>`<div class="who bg"><span class="wl">Background</span><span><b>${esc(b.n)}</b>. ${esc(b.t)} ${b.web?`<a class="web" href="${esc(b.web)}" target="_blank" rel="noopener">Website ↗</a> `:""}${srcLink(b.src)}</span></div>`).join("")}<p>${esc(x.s)}</p><div class="meta"><span class="cat">${DT[x.t][0]}</span>${dots(x.r)}${srcLink(x.src)}</div></div></article>`).join("")}</div>`:`<p class="empty">No deals recorded for this region and category yet.</p>`}
+  const list = all.filter(x=>st.dealT==="all"||x.t===st.dealT).sort((a,b)=> (st.sort==="big" ? (b.amt||0)-(a.amt||0) : 0) || b.d.localeCompare(a.d));
+  const shown = list.slice(0, pageSize());
+  const kinds = [["all","All deals"]].concat(Object.keys(DT).map(k=>[k,DT[k][0]])).map(([k,n])=>{ const a=all.filter(x=>(k==="all"||x.t===k)&&!x.listing); const sum=a.reduce((t,x)=>t+(x.amt||0),0);
+    return `<button class="kind" id="k-${k}" data-g="dealT" data-v="${k}" aria-pressed="${st.dealT===k}"><b>${a.length}</b>${esc(n)}<small>${sum?fmtAmt(sum)+" disclosed":"Terms undisclosed"}</small></button>`; }).join("");
+  return `<section><h2>Money in Motion</h2>
+  <div class="kinds" role="group" aria-label="Type of deal">${kinds}</div>
+  ${filterBtns("sort",[["new","Newest first"],["big","Largest first"]],st.sort)}
+  ${shown.length?`<div class="ledger">${shown.map(x=>`<article class="entry clip" style="--rc:${rc(x.r[0])}"><div class="sumamt${x.amt==null?' na':''}">${fmtAmt(x.amt)}${x.listing?' ask':''}<small><time datetime="${x.d}">${dayName(x.d)}</time></small></div><div><h3>${esc(x.h)}</h3><div class="parties">${esc(x.p)}</div>${whoLine(x)}${(x.bg||[]).map(b=>`<p class="who"><span class="wl">${esc(b.n)}:</span> ${esc(b.t)} ${srcLink(b.web)} ${srcLink(b.src)}</p>`).join("")}<p class="sum">${esc(x.s)}</p>${moreBtn(x.s)}<div class="facts">${regs(x.r)}<span>${DT[x.t][0]}</span>${x.loc==="out"?`<span class="away">Target is outside Upstate</span>`:""}${srcLink(x.src)}</div></div></article>`).join("")}</div>${shown.length<list.length?`<div style="margin-top:18px">${loadMore(shown.length,list.length)}</div>`:""}`:`<p class="empty">No deals recorded for this region and category yet.</p>`}
   </section>`;
 }
 
 const CK = ["Music","Festivals & summer","Theater & performing arts","Museums & visual arts","Private schools","Clubs: golf, city & yacht"];
-const cultureCard = f => `<div class="card"><h3>${esc(f.n)}</h3><div class="lead">${esc(f.lead)}</div>${f.size?`<div class="size">${esc(f.size)}${f.sizeSrc?` <a class="src" href="${esc(f.sizeSrc)}" target="_blank" rel="noopener">Source</a>`:""}</div>`:""}<p class="note">${esc(f.t)}</p>${(f.rel||[]).map(x=>`<div class="who"><span class="wl">Backers</span><span><b>${esc(x.n)}</b>. ${esc(x.note)} ${x.web?`<a class="web" href="${esc(x.web)}" target="_blank" rel="noopener">Website ↗</a> `:""}${srcLink(x.src)}</span></div>`).join("")}<div class="meta">${f.web?`<a class="web" href="${esc(f.web)}" target="_blank" rel="noopener">Website ↗</a>${f.webNote?`<span class="kv">${esc(f.webNote)}</span>`:""}`:`<span class="kv">No public website found</span>`}${f.src?srcLink(f.src):""}${f.src2?srcLink(f.src2):""}</div></div>`;
+const cultureEntry = f => entry({n:f.n, lead:f.lead, t:f.t, size:f.size?`<p class="size">${esc(f.size)} ${srcLink(f.sizeSrc)}</p>`:"", extra:(f.rel||[]).map(x=>relLine("Backers",x)).join(""), facts:siteFacts(f)+(f.web||f.webNote?"":"<span>No public website found</span>")});
 function vCulture(){
-  return regionsShown().map(k=>{
-    const all = DATA.culture[k]||[]; const news = DATA.news.filter(n=>n.cat==="culture" && n.r.includes(k)).sort((a,b)=>b.d.localeCompare(a.d));
-    return `<div class="regionblock" style="--rc:${rc(k)}"><div class="rtitle"><span class="eyebrow">Culture · arts, schools & clubs</span></div><h2>${esc(R[k].name)}</h2>
-    ${news.length?`<h3 style="margin:10px 0 6px">Recent news</h3>${newsList(news)}`:""}
-    ${CK.map(c=>[c,all.filter(e=>e.k===c)]).filter(g=>g[1].length).map(([c,arr])=>`<h3 style="margin:16px 0 8px">${esc(c)}</h3><div class="entries">${arr.map(cultureCard).join("")}</div>`).join("")}</div>`;
+  return pageHead("Culture", "Music, theater, museums, festivals, private schools and clubs, with the people who lead and fund them.") + regionsShown().map(k=>{
+    const all = DATA.culture[k]||[], news = DATA.news.filter(n=>n.cat==="culture" && n.r.includes(k)).sort((a,b)=>b.d.localeCompare(a.d));
+    return regionBlock(k, "", (news.length?`<h4 class="sub">Recent news</h4>${newsShort(news,3)}`:"") + CK.map(c=>[c,all.filter(e=>e.k===c)]).filter(g=>g[1].length).map(([c,arr])=>group(c, entries(arr.map(cultureEntry)))).join(""));
   }).join("");
 }
 
 // Sports: per region, pro (major leagues only), college (selected D-I to D-III programs) and high school, then recent news and the local sports press.
 const SL = {pro:"Pro",college:"College",hs:"High school"};
 const SL_NOTE = {pro:"Major-league teams only.",college:"Division I programs plus selected Division II and III schools.",hs:"Section and state champions and standouts named in local coverage."};
-const sportCard = f => `<div class="card"><h3>${esc(f.n)}</h3><div class="lead">${esc(f.lead)}</div><p class="note">${esc(f.t)}</p>${(f.players||[]).length?`<ul class="roster">${f.players.map(p=>`<li><b>${esc(p[0])}</b> <span>· ${esc(p[1])}</span></li>`).join("")}</ul>`:""}<div class="meta">${f.web?`<a class="web" href="${esc(f.web)}" target="_blank" rel="noopener">Website ↗</a>`:""}${srcLink(f.src)}</div></div>`;
+const sportEntry = f => entry({n:f.n, lead:f.lead, t:f.t, extra:(f.players||[]).length?`<ul class="roster">${f.players.map(p=>`<li><b>${esc(p[0])}</b> ${esc(p[1])}</li>`).join("")}</ul>`:"", facts:siteFacts(f)});
 function vSports(){
-  const S = DATA.sports||{}; const lv = st.spl;
-  const lvls = Object.keys(SL).filter(l => lv==="all" || l===lv);
-  return `<section><span class="eyebrow">Sports · ${esc(scopeLabel())}</span><h2>Pro, college & high school</h2>
-  <p class="lede">${esc(S.note||"")}</p>
-  ${filterBtns("spl",[["all","All levels"]].concat(Object.entries(SL)),lv)}</section>` + regionsShown().map(k=>{
+  const S = DATA.sports||{}, lv = st.spl, lvls = Object.keys(SL).filter(l => lv==="all" || l===lv);
+  return pageHead("Sports", S.note||"") + filterBtns("spl",[["all","All levels"]].concat(Object.entries(SL)),lv) + regionsShown().map(k=>{
     const g = S[k]||{};
-    const news = (S.news||[]).filter(n=>n.r.includes(k) && (lv==="all"||n.lvl===lv)).sort((a,b)=>b.d.localeCompare(a.d));
-    return `<div class="regionblock" style="--rc:${rc(k)}"><div class="rtitle"><span class="eyebrow">Sports</span></div><h2>${esc(R[k].name)}</h2>
-    ${lvls.map(l=>`<h3 style="margin:16px 0 4px">${SL[l]}</h3><p class="fine" style="margin:0 0 8px">${SL_NOTE[l]}</p>${(g[l]||[]).length?`<div class="entries">${g[l].map(sportCard).join("")}</div>`:`<p class="empty">${esc((g.empty||{})[l]||"None recorded for this region yet.")}</p>`}`).join("")}
-    <h3 style="margin:18px 0 6px">Recent sports news</h3>
-    ${news.length?`<div class="feed">${news.map(n=>`<article class="item"><time datetime="${n.d}">${fmtDate(n.d)}</time><div class="body"><h3>${esc(n.h)}</h3><p>${esc(n.s)}</p><div class="meta"><span class="cat">${SL[n.lvl]}</span>${dots(n.r)}${srcLink(n.src)}</div></div></article>`).join("")}</div>`:`<p class="empty">No sports news for this region and level yet.</p>`}
-    ${(g.press||[]).length?`<h3 style="margin:18px 0 8px">Sports press</h3><div class="entries">${g.press.map(p=>`<div class="card"><h3>${esc(p.n)}</h3><div class="lead">${esc(p.lead)}</div><p class="note">${esc(p.t)}</p><div class="meta">${p.web?`<a class="web" href="${esc(p.web)}" target="_blank" rel="noopener">Website ↗</a>`:""}</div></div>`).join("")}</div>`:""}</div>`;
+    const news = (S.news||[]).filter(n=>n.r.includes(k) && (lv==="all"||n.lvl===lv)).sort((a,b)=>b.d.localeCompare(a.d)).map(n=>({...n, tag:SL[n.lvl]}));
+    return regionBlock(k, "", `<h4 class="sub">Recent sports news</h4>${news.length?newsShort(news,4):`<p class="empty">No sports news for this region and level yet.</p>`}
+    ${lvls.map(l=>group(SL[l], (g[l]||[]).length?entries(g[l].map(sportEntry)):`<p class="empty">${esc((g.empty||{})[l]||"None recorded for this region yet.")}</p>`, SL_NOTE[l])).join("")}
+    ${(g.press||[]).length?group("Sports press", entries(g.press.map(p=>entry({n:p.n,lead:p.lead,t:p.t,facts:siteFacts(p)})))):""}`);
   }).join("");
 }
 
 const PK = ["Law firms","Office leaders at multi-office firms","CPA firms","Leading individuals","M&A and corporate attorneys","Trusts & estates attorneys","Nonprofit CPAs","Next generation"];
-const provCard = f => `<div class="card"><h3>${esc(f.n)}</h3><div class="lead">${esc(f.lead)}</div><p class="note">${esc(f.t)}</p><div class="meta">${f.web?`<a class="web" href="${esc(f.web)}" target="_blank" rel="noopener">Website ↗</a>`:(f.webNote?`<span class="kv">${esc(f.webNote)}</span>`:"")}${f.src?srcLink(f.src):""}${f.src2?srcLink(f.src2):""}</div></div>`;
 function vProviders(){
-  const P = DATA.providers||{};
-  const ch = P.chambers;
-  const chT = ch ? `<div class="card" style="margin-bottom:18px"><h3>${esc(ch.h)}</h3><ul class="plain">${ch.bands.map(b=>`<li><b>${esc(b[0])}</b> · ${esc(b[1])}</li>`).join("")}</ul><div class="meta">${srcLink(ch.src)}</div></div>` : "";
-  return `<p class="lede">${esc(P.note||"")}</p>${chT}` + regionsShown().map(k=>{
-    const all = P[k]||[];
-    return `<div class="regionblock" style="--rc:${rc(k)}"><div class="rtitle"><span class="eyebrow">Service providers · law & accounting</span></div><h2>${esc(R[k].name)}</h2>
-    ${PK.map(c=>[c,all.filter(e=>e.k===c)]).map(([c,arr])=>`<h3 style="margin:16px 0 8px">${esc(c)}</h3>${arr.length?`<div class="entries">${arr.map(provCard).join("")}</div>`:`<p class="empty">None confirmed for this region yet.</p>`}`).join("")}</div>`;
+  const P = DATA.providers||{}, ch = P.chambers;
+  return pageHead("Service Providers", P.note||"") + (ch?`<div class="panel"><h3>${esc(ch.h)}</h3><dl>${ch.bands.map(b=>`<div><dt>${esc(b[0])}</dt><dd>${esc(b[1])}</dd></div>`).join("")}</dl><div class="facts">${srcLink(ch.src)}</div></div>`:"") + regionsShown().map(k=>{
+    const all = P[k]||[], none = PK.filter(c=>!all.some(e=>e.k===c));
+    return regionBlock(k, "", PK.map(c=>[c,all.filter(e=>e.k===c)]).filter(g=>g[1].length).map(([c,arr])=>group(c, entries(arr.map(f=>entry({n:f.n,lead:f.lead,t:f.t,facts:siteFacts(f)}))))).join("") + (none.length?`<p class="empty">None confirmed for this region yet: ${none.map(esc).join(", ")}.</p>`:""));
   }).join("");
 }
 
 function vFaith(){
-  return regionsShown().map(k=>{
-    const news = DATA.news.filter(n=>n.cat==="faith" && n.r.includes(k));
-    return `<div class="regionblock" style="--rc:${rc(k)}"><div class="rtitle"><span class="eyebrow">Faith communities</span></div><h2>${esc(R[k].name)}</h2>
-    ${[["Major faith bodies & historic sites",DATA.faith[k].filter(f=>f.g!=="asian")],["Indian, Hindu & other Asian communities",DATA.faith[k].filter(f=>f.g==="asian")]].filter(g=>g[1].length).map(([t,arr])=>`<h3 style="margin:14px 0 8px">${t}</h3>
-    <div class="entries">${arr.map(f=>`<div class="card"><h3>${esc(f.n)}</h3><div class="lead">${esc(f.lead)}</div><p class="note">${esc(f.t)}</p>${(f.rel||[]).map(x=>`<div class="who"><span class="wl">Related</span><span><b>${esc(x.n)}</b>. ${esc(x.note)} ${x.web?`<a class="web" href="${esc(x.web)}" target="_blank" rel="noopener">Website ↗</a> `:""}${srcLink(x.src)}</span></div>`).join("")}<div class="meta">${f.web?`<a class="web" href="${esc(f.web)}" target="_blank" rel="noopener">Website ↗</a>${f.webNote?`<span class="kv">${esc(f.webNote)}</span>`:""}`:`<span class="kv">${esc(f.webNote||"No public website found")}</span>`}${f.src?srcLink(f.src):""}</div></div>`).join("")}</div>`).join("")}
-    ${news.length?`<h3 style="margin:18px 0 6px">Recent news</h3>${newsList(news)}`:""}</div>`;
+  return pageHead("Faith", "Faith bodies, congregations and historic sites, with their leaders and related charities.") + regionsShown().map(k=>{
+    const news = DATA.news.filter(n=>n.cat==="faith" && n.r.includes(k)).sort((a,b)=>b.d.localeCompare(a.d)), F = DATA.faith[k];
+    const card = f => entry({n:f.n, lead:f.lead, t:f.t, extra:(f.rel||[]).map(x=>relLine("Related",x)).join(""), facts:siteFacts(f)+(f.web||f.webNote?"":"<span>No public website found</span>")});
+    return regionBlock(k, "", (news.length?`<h4 class="sub">Recent news</h4>${newsShort(news,3)}`:"") + [["Major faith bodies and historic sites",F.filter(f=>f.g!=="asian")],["Indian, Hindu and other Asian communities",F.filter(f=>f.g==="asian")]].filter(g=>g[1].length).map(([t,arr])=>group(t, entries(arr.map(card)))).join(""));
   }).join("");
 }
 
 function vHistory(){
-  return regionsShown().map(k=>{
+  const people = arr => `<ul class="people">${arr.map(f=>`<li><b>${esc(f[0])}</b><span>${esc(f[1])} ${srcLink(f[2])}</span></li>`).join("")}</ul>`;
+  return pageHead("History", "How each region was built, and the people and families behind it.") + regionsShown().map(k=>{
     const h = DATA.history[k];
-    return `<div class="regionblock" style="--rc:${rc(k)}"><div class="rtitle"><span class="eyebrow">History · ${esc(R[k].places)}</span></div><h2>${esc(R[k].name)}</h2>
-    <p class="thesis">${esc(h.thesis)}</p>
-    <ol class="timeline">${h.eras.map(e=>`<li><div class="when">${esc(e[0])}</div><p>${esc(e[1])}</p></li>`).join("")}</ol>
-    <h3 style="margin:10px 0 10px">Key figures</h3><ul class="people">${h.figures.map(f=>`<li><b>${esc(f[0])}</b><span>${esc(f[1])}</span></li>`).join("")}</ul>
-    ${(h.legacy||[]).length?`<h3 style="margin:18px 0 10px">Families & fortunes</h3><ul class="people">${h.legacy.map(f=>`<li><b>${esc(f[0])}</b><span>${esc(f[1])} ${srcLink(f[2])}</span></li>`).join("")}</ul>`:""}<h3 style="margin:18px 0 4px">Stories</h3>${h.stories.map(s=>`<p class="story">${esc(s)}</p>`).join("")}</div>`;
+    return regionBlock(k, R[k].places, `<p class="thesis">${esc(h.thesis)}</p>
+    <ol class="route">${h.eras.map(e=>`<li><h4>${esc(e[0])}</h4><p>${esc(e[1])}</p></li>`).join("")}</ol>
+    ${group("Key figures", people(h.figures))}${(h.legacy||[]).length?group("Families and fortunes", people(h.legacy)):""}
+    ${(h.stories||[]).length?group("Stories", `<div class="tales">${h.stories.map(s=>`<p>${esc(s)}</p>`).join("")}</div>`):""}`);
   }).join("");
 }
 
 function vAbout(){
-  return `<section><span class="eyebrow">Method</span><h2>Sources and scope</h2>
-  <p class="lede">Regions follow SeaRover's ZIP3 map, so Ithaca, Elmira, Corning and Hornell sit with Central NY along with Seneca Falls, Auburn, Utica and Binghamton. Content is public information only: news outlets, government pages, court and election records. Dated items link to their source; history sections are summaries of well-documented events. Election results from Nov 3, 2026 are unofficial until certified.</p>
-  <h3 style="margin-bottom:8px">Regions</h3><ul class="plain">${RK.map(k=>`<li><b>${esc(R[k].name)}</b> (ZIP ${esc(R[k].zip3)}): ${esc(R[k].places)}</li>`).join("")}</ul></section>
-  ${DATA.stateData?`<section><h3 style="margin-bottom:8px">Public data sites (statewide)</h3><ul class="plain">${DATA.stateData.map(d=>`<li><a href="${esc(d[1])}" target="_blank" rel="noopener">${esc(d[0])} ↗</a></li>`).join("")}</ul><p class="fine">Region-specific labor, census and IDA links are on the Business tab.</p></section>`:""}
-  <section><h3 style="margin-bottom:8px">Next research pass</h3><ul class="plain">${DATA.nextUp.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>`;
+  return pageHead("Sources and scope", "Regions follow SeaRover's ZIP3 map, so Ithaca, Elmira, Corning and Hornell sit with Central NY along with Seneca Falls, Auburn, Utica and Binghamton. Content is public information only: news outlets, government pages, court and election records. Dated items link to their source; history sections are summaries of well-documented events. Election results from Nov 3, 2026 are unofficial until certified.") +
+  group("Regions", `<ul class="people">${RK.map(k=>`<li><b style="color:${rc(k)}">${esc(R[k].name)}</b><span>ZIP ${esc(R[k].zip3.replace(/ · /g,", "))}. ${esc(R[k].places)}</span></li>`).join("")}</ul>`) +
+  group("Top stories", `<p>The lead on Today is the largest disclosed sale or gift of the past ${LEAD_DAYS} days where the business, property or cause is in one of the four regions. Local companies buying elsewhere, asking prices, and planned projects or state awards never lead.</p>`) +
+  (DATA.stateData?group("Statewide public data", `<ul class="links">${DATA.stateData.map(d=>`<li><a href="${esc(d[1])}" target="_blank" rel="noopener">${esc(d[0])}</a></li>`).join("")}</ul><p class="fine">Region-specific labor, census and IDA links are on the Business page.</p>`):"") +
+  group("Next research pass", `<ul class="plain">${DATA.nextUp.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`);
 }
 
 function render(){
   renderTabs();
-  const v = view();
+  const v = view(), keep = document.activeElement && document.activeElement.id;
   const fn = {money:vMoney,briefing:vBriefing,politics:vPolitics,officials:vOfficials,business:vBusiness,sec:vSec,providers:vProviders,faith:vFaith,culture:vCulture,sports:vSports,history:vHistory,about:vAbout}[v];
-  document.getElementById("main").innerHTML = fn();
+  const le = document.getElementById("lead"), lh = v==="briefing" ? vLead() : "";
+  if(le._h !== lh){ le._h = lh; le.innerHTML = lh; }
+  document.getElementById("main").innerHTML = subNav() + fn();
   bindFilters();
+  if(keep && keep!=="q"){ const k = document.getElementById(keep); if(k) k.focus({preventScroll:true}); }
   const q = document.getElementById("q");
   if(q){ q.oninput = () => { st.q = q.value; const pos=q.selectionStart; render(); const n=document.getElementById("q"); n.focus(); n.setSelectionRange(pos,pos); }; }
 }
-window.addEventListener("hashchange", ()=>{ render(); window.scrollTo(0,0); });
+
+window.addEventListener("hashchange", ()=>{ st.limit = 0; render(); window.scrollTo(0,0); });
 renderRegions(); render();
 })();
 </script>
