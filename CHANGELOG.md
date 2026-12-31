@@ -1,5 +1,17 @@
 # WatchTower changelog
 
+## 2026-12-30: Refresh (since Dec. 28)
+
+- Money in Motion: no new deals found. Updated the Jamestown DoubleTree sale: council forgave the $350,000 JLDC loan 7-2 on Dec. 28.
+- Briefing: 5 new items. Business (4): DoubleTree loan vote; Great Lakes Cheese Franklinville silo collapse (three hurt); Golisano Institute's
+  first Buffalo year; Brown and White Ventures invests in Turbo Manufacturing Group (amount not seen). Leadership/government (1): Schenectady
+  Council Member Carmel Patrick resigns effective Jan. 1.
+- Lead story on Today: Karpus family $50M to Wilmot Cancer Institute (Dec. 18, local target).
+- SEC: feed updated Dec. 30; no material filings after Dec. 28 added.
+- Officials: no changes. Chili supervisor recount and AD-126 certification still not confirmed.
+- Sports: Sabres lose 6-2 to Detroit (Dec. 28), ending the seven-game streak; card updated to 20-14-5.
+- Not read this pass (blocked): Buffalo Business First and WGRZ indexes, WXXI, Syracuse.com, the RBJ Turbo Manufacturing article.
+
 ## 2026-12-30: Redesign
 
 - Twelve tabs grouped into five sections (Today, Money, Business, Public life, Community); a bottom bar on phones. Old links still work.
