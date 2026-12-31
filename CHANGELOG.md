@@ -1,5 +1,16 @@
 # WatchTower changelog
 
+## 2026-12-31: Refresh (since Dec. 30)
+
+- Money in Motion: 1 new deal. Wurlitzer Food & Beverage LLC, a local investment group, to buy Woodcock Brothers Brewing, North Tonawanda
+  (sellers not named; founder Tim Woodcock stays as head brewer; price not disclosed).
+- SEC: feed updated Dec. 31. Transcat (TRNS) Dec. 29 8-K read: separation agreement with departing CIO Michael Haddad (added to the existing filing item).
+- Briefing: no new business, donation, leadership or government items found for Dec. 30-31.
+- Lead story on Today: Karpus family $50M to Wilmot Cancer Institute (Dec. 18, local target).
+- Officials: no changes. Chili supervisor recount and AD-126 certification still not confirmed.
+- Sports: Sabres lose 4-3 in a shootout at Florida (Dec. 30); card updated to 20-14-6.
+- Not read this pass (blocked): WAMC news index; RBJ showed nothing dated after Dec. 29.
+
 ## 2026-12-30: Refresh (since Dec. 28)
 
 - Money in Motion: no new deals found. Updated the Jamestown DoubleTree sale: council forgave the $350,000 JLDC loan 7-2 on Dec. 28.
